@@ -1,4 +1,4 @@
-function controller($scope, $element, $transclude, $attrs, $compile, $timeout) {
+function controller($scope, $element, $transclude, $attrs, $compile, $timeout, slot) {
     const _that = this;
     // 初始化工作
     this.$onInit = function () {
@@ -6,9 +6,8 @@ function controller($scope, $element, $transclude, $attrs, $compile, $timeout) {
         this.type = this.type || 'text';
         this.originType = this.type; // 备份最开始的类型（比如 'password'）
         this.valueVisible = false;   // 用 this 替代 $scope
-        // 通过class配置icon
-        compilePrefix(this.prefixIcon);
-        compileSuffix(this.suffixIcon);
+        this.hasNativeAppendSlot = $transclude.isSlotFilled('append');
+        this.hasNativePrependSlot = $transclude.isSlotFilled('prepend');
 
         if (this.showPassword) {
             this.valueVisible = false // 默认为不展示明文
@@ -40,6 +39,11 @@ function controller($scope, $element, $transclude, $attrs, $compile, $timeout) {
 
 
     this.$postLink = function () {
+        // 填充图标插槽，再使用属性图标作为默认内容。
+        slot.transclude($scope, $element, $transclude);
+        compilePrefix(this.prefixIcon);
+        compileSuffix(this.suffixIcon);
+
         if (this.ngModel) {
             // 1. 外部传进来
             this.ngModel.$render = () => {
@@ -56,6 +60,9 @@ function controller($scope, $element, $transclude, $attrs, $compile, $timeout) {
                 }
             };
         }
+    }
+    this.showAppendSlot = function () {
+        return this.hasNativeAppendSlot && this.hasAppendSlot !== false;
     }
     /* 穿透默认失焦事件 */
     this.handleBlur = function () {
@@ -155,6 +162,7 @@ app.component('mobInput', {
     },
     transclude: {
         append: '?mobInputAppend',
+        prepend: '?mobInputPrepend',
     },
     bindings: {
         type:'=?',// 文本框类型

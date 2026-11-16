@@ -2,12 +2,12 @@
     'is_clearable':$ctrl.clearable,
     'is_disabled':$ctrl.ngDisabled,
     'is_showPassword':$ctrl.showPassword,
-    'is_append_slot':$ctrl.hasAppendSlot,
-    'is_prepend_slot':$slot.slot['prepend']
+    'is_append_slot':$ctrl.showAppendSlot(),
+    'is_prepend_slot':$ctrl.hasNativePrependSlot
 }">
 
-    <div class="mob-input_prepend" ng-class="{'is_hidden':!$slot.slot['prepend']}">
-        <slot name="prepend"></slot>
+    <div class="mob-input_prepend" ng-if="$ctrl.hasNativePrependSlot">
+        <div ng-transclude="prepend"></div>
     </div>
 
     <div class="mob-input__wrapper">
@@ -55,7 +55,7 @@
         </span>
     </div>
 
-    <div class="mob-input_append" ng-if="$ctrl.hasAppendSlot">
+    <div class="mob-input_append" ng-if="$ctrl.showAppendSlot()">
         <div ng-transclude="append"></div>
     </div>
 

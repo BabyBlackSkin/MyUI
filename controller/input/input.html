@@ -61,13 +61,13 @@
         <h3>密码框</h3>
         <div class="mob-demo-block">
             <div class="mob-demo-example">
-                <mob-input style="display:block;width: 250px;" show-password="true"></mob-input>
+                <mob-input style="display:block;width: 250px;" type="'password'" show-password="true"></mob-input>
             </div>
             <div class="meta">
                 <pre prism>
                         <code class="source-code language-markup language-js language-html language-css"
                         ><!--
-                            <mob-input style="display:block;width: 250px;" show-password="true"></mob-input>
+                            <mob-input style="display:block;width: 250px;" type="'password'" show-password="true"></mob-input>
                         --></code>
                     </pre>
             </div>
@@ -75,6 +75,9 @@
 
 
         <h3>带 icon 的输入框</h3>
+        <p><code>prefix-icon</code> 和 <code>suffix-icon</code> 接收 Angular 表达式，直接指定图标名称时需要加单引号，
+            例如 <code>prefix-icon="'mob-icon-search'"</code>。也可以使用 <code>slot="prefixIcon"</code> 或
+            <code>slot="suffixIcon"</code> 自定义内容；同一位置同时配置时，插槽内容优先。</p>
         <div class="mob-demo-block">
             <div class="mob-demo-example">
                 <div class="mob-demo-example-child">
@@ -101,10 +104,10 @@
                         ><!--
                             <div class="mob-demo-example-child">
                                 属性方式：
-                                <mob-input style="display:block;width: 250px;" suffix-icon="mob-icon-calendar">
+                                <mob-input style="display:block;width: 250px;" prefix-icon="'mob-icon-calendar'">
                                 </mob-input>
 
-                                <mob-input style="display:block;width: 250px;" prefix-icon="mob-icon-search">
+                                <mob-input style="display:block;width: 250px;" suffix-icon="'mob-icon-search'">
                                 </mob-input>
                             </div>
                             <div class="mob-demo-example-child">
@@ -156,30 +159,36 @@
 
 
         <h3>复合型输入框</h3>
+        <p>前置内容使用 <code>&lt;mob-input-prepend&gt;</code>，后置内容使用
+            <code>&lt;mob-input-append&gt;</code>，两者都必须作为 <code>&lt;mob-input&gt;</code> 的直接子元素。
+            提供内容后会自动显示，可与前后图标同时使用；后置内容无需额外设置 <code>has-append-slot</code>。
+            不支持 <code>slot="prepend"</code> 和 <code>slot="append"</code>。
+            按需引入组件时，请同时加载对应的 <code>components/input/prepend/index.js</code> 和
+            <code>components/input/append/index.js</code>。</p>
         <div class="mob-demo-block">
             <div class="mob-demo-example">
                 <div class="mob-demo-example-child">
                     <mob-input style="display:block;width: 400px;">
-                        <div slot="prepend">Http://</div>
+                        <mob-input-prepend>https://</mob-input-prepend>
+                    </mob-input>
+                </div>
+
+                <div class="mob-demo-example-child">
+                    <mob-input style="display:block;width: 400px;" ng-model="ctrl.domain">
+                        <mob-input-append>.com</mob-input-append>
                     </mob-input>
                 </div>
 
                 <div class="mob-demo-example-child">
                     <mob-input style="display:block;width: 400px;">
-                        <div slot="prepend">www.</div>
+                        <mob-input-prepend><mob-icon-search></mob-icon-search></mob-input-prepend>
                     </mob-input>
                 </div>
 
                 <div class="mob-demo-example-child">
-                    <mob-input style="display:block;width: 400px;">
-                        <mob-icon-search slot="prepend"></mob-icon-search>
-                    </mob-input>
-                </div>
-
-                <div class="mob-demo-example-child">
-                    <mob-input style="display:block;width: 400px;" suffix-icon="'mob-icon-calendar'"  prefix-icon="'mob-icon-search'">
-                        <div slot="prepend">www.</div>
-                        <div slot="append">.com</div>
+                    <mob-input style="display:block;width: 400px;" ng-model="ctrl.domain" suffix-icon="'mob-icon-calendar'" prefix-icon="'mob-icon-search'">
+                        <mob-input-prepend>www.</mob-input-prepend>
+                        <mob-input-append>.com</mob-input-append>
                     </mob-input>
                 </div>
             </div>
@@ -188,22 +197,62 @@
                         <code class="source-code language-markup language-js language-html language-css"
                         ><!--
                             <mob-input style="display:block;width: 400px;">
-                                <div slot-name="prepend">Http://</div>
+                                <mob-input-prepend>https://</mob-input-prepend>
                             </mob-input>
-                            <mob-input style="display:block;width: 400px;">
-                                <div slot="prepend">www.</div>
-                                <div slot="append">.com</div>
+                            <mob-input style="display:block;width: 400px;" ng-model="ctrl.domain">
+                                <mob-input-append>.com</mob-input-append>
                             </mob-input>
 
                             <mob-input style="display:block;width: 400px;">
-                                <mob-icon-search slot="prepend"></mob-icon-search>
+                                <mob-input-prepend><mob-icon-search></mob-icon-search></mob-input-prepend>
                             </mob-input>
-                            <mob-input style="display:block;width: 400px;" suffix-icon="'mob-icon-calendar'"  prefix-icon="'mob-icon-search'">
-                                <div slot="prepend">www.</div>
-                                <div slot="append">.com</div>
+                            <mob-input style="display:block;width: 400px;" ng-model="ctrl.domain" suffix-icon="'mob-icon-calendar'" prefix-icon="'mob-icon-search'">
+                                <mob-input-prepend>www.</mob-input-prepend>
+                                <mob-input-append>.com</mob-input-append>
                             </mob-input>
                         --></code>
                     </pre>
+            </div>
+        </div>
+        <h3>后置操作与显隐控制</h3>
+        <p>后置内容可以绑定页面数据和事件。需要控制整个后置区域显隐时，将布尔表达式传给
+            <code>has-append-slot</code>；设为 <code>false</code> 隐藏，设为 <code>true</code> 显示。
+            未提供 <code>&lt;mob-input-append&gt;</code> 时不会显示空的后置区域。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <label><input type="checkbox" ng-model="ctrl.showAppend">显示后置操作</label>
+                    <mob-input style="display:block;width: 400px;" ng-model="ctrl.keyword"
+                               placeholder="'请输入搜索内容'" prefix-icon="'mob-icon-search'"
+                               has-append-slot="ctrl.showAppend">
+                        <mob-input-append>
+                            <button type="button" ng-click="ctrl.search()">搜索</button>
+                        </mob-input-append>
+                    </mob-input>
+                    <span ng-bind="ctrl.searchResult"></span>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism><code class="source-code language-markup language-html"><!--
+                    <label><input type="checkbox" ng-model="ctrl.showAppend">显示后置操作</label>
+                    <mob-input style="display:block;width: 400px;" ng-model="ctrl.keyword"
+                               placeholder="'请输入搜索内容'" prefix-icon="'mob-icon-search'"
+                               has-append-slot="ctrl.showAppend">
+                        <mob-input-append>
+                            <button type="button" ng-click="ctrl.search()">搜索</button>
+                        </mob-input-append>
+                    </mob-input>
+                    <span ng-bind="ctrl.searchResult"></span>
+                --></code></pre>
+                <pre prism><code class="source-code language-js"><!--
+                    // InputCtrl 中的初始化与事件处理
+                    this.keyword = '';
+                    this.searchResult = '';
+                    this.showAppend = true;
+                    this.search = function () {
+                        this.searchResult = this.keyword ? '搜索内容：' + this.keyword : '请先输入搜索内容';
+                    };
+                --></code></pre>
             </div>
         </div>
     </div>
