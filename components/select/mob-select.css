@@ -171,9 +171,6 @@
 .mob-select  .mob-select__suffix .is_hidden{
     display: none;
 }
-.mob-select .mob-icon__down-arrow.is_popper .mob-icon{
-    transform: rotate(180deg);
-}
 .mob-select .mob-select__wrapper__clearable:hover .mob-icon__clean{
     display: inline-flex;
 }

@@ -64,11 +64,11 @@
 
         <!-- 右侧的ICON -->
         <div class="mob-select__suffix" >
-            <span class="mob-select__suffix-inner" ng-class="{'is_hide_able':$ctrl.showClear(),'expand':$ctrl.expand}">
-                <mob-icon-arrow-down  class="mob-icon__down-arrow" ng-class="{'is_popper':popperShow}"></mob-icon-arrow-down>
+            <span class="mob-select__suffix-inner" ng-class="{'is_hide_able':$ctrl.showClear(),'expand':$ctrl.selectPopper.popperShow}">
+                <mob-icon-arrow-down class="mob-icon__down-arrow"></mob-icon-arrow-down>
             </span>
             <span class="mob-select__suffix-inner mob-icon__clean" ng-if="$ctrl.showClear()">
-                <mob-icon-circle-close ng-class="{'is_popper':popperShow}" ng-click="clean()"></mob-icon-circle-close>
+                <mob-icon-circle-close ng-click="clean()"></mob-icon-circle-close>
             </span>
         </div>
     </div>

@@ -58,6 +58,7 @@ function controller($scope, $element, $timeout, $document, $compile, $attrs, $de
 
 
         popper.popper($scope, targetList, popperTooltipList)
+        this.selectPopper = $scope.$popper[`selectDrown_${$scope.$id}`]
         this.initEvent()
         this.initWatcher()
         this.initScrollHandler()
@@ -66,13 +67,10 @@ function controller($scope, $element, $timeout, $document, $compile, $attrs, $de
 
     // 初始化事件监听
     this.initEvent = function () {
+        const selectPopper = this.selectPopper
 
-        $scope.$popper[`selectDrown_${$scope.$id}`].focus = async function () {
-            const selectPopper = $scope.$popper[`selectDrown_${$scope.$id}`]
+        selectPopper.focus = async function () {
             const isClosing = selectPopper.popperShow
-            if (!_that.ngDisabled) {
-                _that.expand = !_that.expand
-            }
             if (!_that.ngDisabled && _that.filterable && isClosing) {
                 $scope.filterableText = ''
             }
@@ -84,9 +82,8 @@ function controller($scope, $element, $timeout, $document, $compile, $attrs, $de
             return !_that.ngDisabled
         }
 
-        $scope.$popper[`selectDrown_${$scope.$id}`].focusOut = async function () {
+        selectPopper.focusOut = async function () {
             $scope.filterableText = ''
-            _that.expand = false
             return true
         }
 
@@ -547,7 +544,7 @@ function controller($scope, $element, $timeout, $document, $compile, $attrs, $de
         $scope.$on(`get${optionId}ParamCallBack`, function (e, data) {
             let val = data.key === 'ngDisabled' ? !!!data.value : data.value
             if (val) {
-                $scope.$popper[`selectDrown_${$scope.$id}`].hide()
+                _that.selectPopper.hide()
             }
         })
         // 调用子组件方法
