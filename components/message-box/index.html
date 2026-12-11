@@ -59,6 +59,9 @@
                        ng-bind="$ctrl.getPromptValidationMessage(promptForm)"
                        ng-show="$ctrl.getPromptValidationMessage(promptForm)"></p>
                 </div>
+                <div ng-if="$ctrl.options.traceId" class="mob-message-box__trace">
+                    <span>追踪号</span><code ng-bind="$ctrl.options.traceId"></code>
+                </div>
             </div>
 
             <div class="mob-message-box__btns" ng-if="$ctrl.options.showConfirmButton || $ctrl.options.showCancelButton"

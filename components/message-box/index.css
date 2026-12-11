@@ -131,6 +131,27 @@ mob-message-box {
     width: 100%;
 }
 
+.mob-message-box__trace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: var(--mob-light-fill-color, #f5f7fa);
+    color: var(--mob-regular-text-color, #475569);
+    font-size: 13px;
+}
+
+.mob-message-box__trace code {
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    overflow-wrap: anywhere;
+}
+
 .mob-message-box__btns {
     display: flex;
     justify-content: flex-end;
@@ -238,4 +259,85 @@ mob-message-box .mob-message-box__message__form{
     margin: 0;
     font-size: .8rem;
     color: var(--mob-danger-color);
+}
+
+/* ==========================================================================
+   优化：无标题（showHeader: false）时的醒目样式
+   ========================================================================== */
+
+/* 1. 当没有头部标题时，内容区域整体向下微调，并增大行高 */
+.mob-message-box__wrapper:not(.mob-message-box__wrapper--has-header) .mob-message-box__content {
+    padding-top: calc(var(--mob-message-box-padding) * 1.8);
+    padding-bottom: calc(var(--mob-message-box-padding) * 0.5);
+}
+
+/* 2. 让无标题时的文本更粗、更大、颜色更深，直接承担起引导视线的作用 */
+.mob-message-box__wrapper:not(.mob-message-box__wrapper--has-header) .mob-message-box__message-text {
+    font-size: 16px; /* 从 14px 提升到 16px */
+    font-weight: 600; /* 加粗 */
+    color: var(--mob-primary-text-color); /* 颜色加深，使用主文本色 */
+    line-height: 1.6;
+}
+
+/* 3. 如果无标题，且开启了居中对齐（align: center），文字可以再稍微大一点，形成类似 Toast 或大确认框的饱满视觉 */
+.mob-message-box__wrapper:not(.mob-message-box__wrapper--has-header) .mob-message-box__message--align-center .mob-message-box__message-text {
+    font-size: 17px;
+}
+
+/* 4. 如果是带有状态图标（success/error/warning）但隐藏了 header 时的兜底（例如你之前的竖排居中布局） */
+.mob-message-box__wrapper--status:not(.mob-message-box__wrapper--has-header) .mob-message-box__message-text {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   支持左/中/右对齐的布局样式
+   ========================================================================== */
+
+/* 1. 标题行对齐 */
+.mob-message-box__title--align-left {
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
+}
+
+.mob-message-box__title--align-center {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+.mob-message-box__title--align-right {
+    justify-content: flex-end;
+    text-align: right;
+    width: 100%;
+}
+
+/* 2. 内容文本对齐 */
+.mob-message-box__message--align-left {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.mob-message-box__message--align-center {
+    align-items: center;
+    text-align: center;
+}
+
+.mob-message-box__message--align-right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* 3. 底部操作按钮区域对齐 */
+.mob-message-box__btns--align-left {
+    justify-content: flex-start;
+}
+
+.mob-message-box__btns--align-center {
+    justify-content: center;
+}
+
+.mob-message-box__btns--align-right {
+    justify-content: flex-end; /* 与默认靠右对齐保持一致 */
 }

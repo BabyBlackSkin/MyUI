@@ -5,6 +5,7 @@ function controller($scope, $element, $timeout, $compile, zIndexManager) {
     this.defaultOptions = {
         title: '',
         message: '',
+        traceId: null,
         type: 'info', // info, success, warning, error
         iconType: null, // success, warning, error 对应状态图标
         iconLayout: 'inline',
