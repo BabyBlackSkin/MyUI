@@ -86,11 +86,6 @@ mob-message-box {
     margin: 0;
 }
 
-.mob-message-box__icon {
-    margin-right: 8px;
-    font-size: 16px;
-}
-
 .mob-message-box__close {
     background: none;
     border: none;
@@ -151,43 +146,40 @@ mob-message-box {
     font-size: 14px;
 }
 
-/* 类型样式 */
-.mob-message-box--info .mob-message-box__icon {
-    color: var(--mob-info-color);
-}
-
-.mob-message-box--success .mob-message-box__icon {
-    color: var(--mob-success-color);
-}
-
-.mob-message-box--warning .mob-message-box__icon {
-    color: var(--mob-warning-color);
-}
-
-.mob-message-box--error .mob-message-box__icon {
-    color: var(--mob-danger-color);
-}
-
-/* 带 iconType 时： header 由横排改为竖排居中 */
 .mob-message-box__header--icon {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    --mob-message-box-title-line-height: 22px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
     padding-bottom: 8px;
+}
+
+.mob-message-box__header--icon .mob-message-box__title {
+    min-width: 0;
+    font-size: 16px;
+    line-height: var(--mob-message-box-title-line-height);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.mob-message-box__header--icon .mob-message-box__close {
+    flex: none;
+    margin-left: auto;
 }
 
 /* 带 iconType 时弹框宽度更紧凑 */
 .mob-message-box__wrapper--status {
-    min-width: 380px !important;
+    box-sizing: border-box;
+    min-width: min(calc(380px + 2 * var(--mob-message-box-padding)), 90%);
 }
 
-/* 大状态图标 */
 .mob-message-box__status-icon {
-    --mob-icon-size: 56px;
+    --mob-icon-size: 18px;
+    flex: none;
+    min-height: var(--mob-message-box-title-line-height);
     line-height: 1;
     display: flex;
     align-items: center;
-    justify-content: center;
 }
 
 .mob-message-box__status-icon--success {
@@ -202,11 +194,26 @@ mob-message-box {
     color: var(--mob-danger-color);
 }
 
-/* 带 iconType 时标题居中 */
-.mob-message-box__title--center {
-    justify-content: center;
-    width: 100%;
+.mob-message-box__header--stacked {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-inline: 28px;
+}
+
+.mob-message-box__header--stacked .mob-message-box__status-icon {
+    --mob-icon-size: 56px;
+}
+
+.mob-message-box__header--stacked .mob-message-box__title {
     font-size: 18px;
+    text-align: center;
+}
+
+.mob-message-box__header--stacked .mob-message-box__close {
+    position: absolute;
+    top: var(--mob-message-box-padding);
+    right: var(--mob-message-box-padding);
 }
 
 /* 带 iconType 时消息文内居中 */

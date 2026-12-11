@@ -6,7 +6,8 @@ function controller($scope, $element, $timeout, $compile, zIndexManager) {
         title: '',
         message: '',
         type: 'info', // info, success, warning, error
-        iconType: null, // success, warning, error 对应状态图标，null 表示不显示大图标
+        iconType: null, // success, warning, error 对应状态图标
+        iconLayout: 'inline',
         showHeader: true,// 是否展示标题头部
         titleAlign: 'left',//对齐样式，支持 'left' | 'center' | 'right'
         messageAlign: 'left',//对齐样式，支持 'left' | 'center' | 'right'
@@ -277,18 +278,6 @@ function controller($scope, $element, $timeout, $compile, zIndexManager) {
         }
 
         return '';
-    };
-
-    // 获取图标类名（优先使用 iconType，回退到 type）
-    this.getIconClass = function () {
-        const iconMap = {
-            'info': 'mob-icon-info',
-            'success': 'mob-icon-success',
-            'warning': 'mob-icon-warning',
-            'error': 'mob-icon-error'
-        };
-        const iconKey = _that.options.iconType || _that.options.type;
-        return iconMap[iconKey] || 'mob-icon-info';
     };
 }
 

@@ -9,21 +9,24 @@
              'mob-message-box__wrapper--has-header': $ctrl.options.showHeader
          }"
     >
-        <div class="mob-message-box__header" ng-if="$ctrl.options && $ctrl.options.showHeader" ng-class="{'mob-message-box__header--icon': $ctrl.options.iconType}">
+        <div class="mob-message-box__header"
+             ng-if="$ctrl.options && $ctrl.options.showHeader"
+             ng-class="{
+                 'mob-message-box__header--icon': $ctrl.options.iconType,
+                 'mob-message-box__header--stacked': $ctrl.options.iconType && $ctrl.options.iconLayout === 'stacked'
+             }">
             <div ng-if="$ctrl.options.iconType" class="mob-message-box__status-icon"
                  ng-class="'mob-message-box__status-icon--' + $ctrl.options.iconType">
                 <mob-icon-circle-check-filled ng-if="$ctrl.options.iconType == 'success'"></mob-icon-circle-check-filled>
                 <mob-icon-warning-filled ng-if="$ctrl.options.iconType == 'warning'"></mob-icon-warning-filled>
                 <mob-icon-circle-close-filled ng-if="$ctrl.options.iconType == 'error'"></mob-icon-circle-close-filled>
             </div>
-            <div class="mob-message-box__title" ng-class="$ctrl.options.iconType ? 'mob-message-box__title--center' : 'mob-message-box__title--align-' + $ctrl.options.titleAlign">
-                <i class="mob-message-box__icon"
-                   ng-class="$ctrl.getIconClass()"
-                   ng-if="$ctrl.options.iconType && ($ctrl.options.type !== 'info' || $ctrl.options.title)">
-                </i>
+            <div class="mob-message-box__title"
+                 ng-if="!$ctrl.options.iconType || ($ctrl.options.title != null && $ctrl.options.title !== '')"
+                 ng-class="$ctrl.options.iconType ? '' : 'mob-message-box__title--align-' + $ctrl.options.titleAlign">
                 <span ng-bind="$ctrl.options.title"></span>
             </div>
-            <button class="mob-message-box__close"
+            <button type="button" class="mob-message-box__close" aria-label="关闭"
                     ng-if="$ctrl.options.showClose"
                     ng-disabled="$ctrl.cancelButtonLoading || $ctrl.confirmButtonLoading"
                     ng-click="$ctrl.handleCancel()">
@@ -35,10 +38,6 @@
             <div class="mob-message-box__content">
                 <div class="mob-message-box__message" ng-if="$ctrl.options.message"
                      ng-class="$ctrl.options.iconType ? 'mob-message-box__message--center' : 'mob-message-box__message--align-' + $ctrl.options.messageAlign">
-                    <i class="mob-message-box__icon"
-                       ng-class="$ctrl.getIconClass()"
-                       ng-if="$ctrl.options.iconType && ($ctrl.options.type !== 'info' && !$ctrl.options.title)">
-                    </i>
                     <div class="mob-message-box__message-text"
                          ng-if="!$ctrl.options.dangerouslyUseHTMLString"
                          ng-bind="$ctrl.options.message"></div>

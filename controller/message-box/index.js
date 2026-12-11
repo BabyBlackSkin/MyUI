@@ -60,8 +60,8 @@ function controller($scope, messageBox, message, $interval) {
         }, 400);
     };
 
-    this.showSuccess = function () {
-        messageBox.success('数据保存成功').then(() => { /* 用户已确认 */ });
+    this.showSuccess = function (iconLayout) {
+        messageBox.success('数据保存成功', "测试", { iconLayout }).then(() => { /* 用户已确认 */ });
     };
     this.showWarning = function () {
         messageBox.warning('剩余空间不足，请及时清理');
