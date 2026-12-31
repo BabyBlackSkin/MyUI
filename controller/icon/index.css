@@ -1,0 +1,94 @@
+.icon-guide button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+}
+.icon-guide button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.glyph-tools, .glyph-search, .glyph-sizes, .glyph-tabs, .glyph-code {
+    display: flex;
+    align-items: center;
+}
+.glyph-tools { margin: 28px 0 16px; gap: 16px; flex-wrap: wrap; }
+.glyph-search {
+    flex: 1 1 220px;
+    gap: 10px;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #d8e0ee;
+    border-radius: 10px;
+    color: #7786a1;
+    --mob-icon-size: 18px;
+}
+.glyph-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #305ff314; }
+.glyph-search input, .glyph-code input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--ink);
+}
+.glyph-search input { outline: none; }
+.glyph-sizes { padding: 4px; border-radius: 10px; background: #f1f4fa; }
+.glyph-sizes button { padding: 0 14px; height: 36px; border-radius: 7px; font-size: 13px; }
+.glyph-sizes [aria-pressed=true] { color: var(--accent); background: white; box-shadow: 0 1px 5px #233c7020; }
+.glyph-tabs { gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.glyph-tabs button { padding: 7px 12px; border-radius: 8px; }
+.glyph-tabs [aria-pressed=true] { background: #edf3ff; color: var(--accent); font-weight: 600; }
+.glyph-tabs span { margin-left: auto; color: var(--muted); font-size: 13px; }
+.glyph-code {
+    gap: 14px;
+    background: #f6f8fc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+}
+.glyph-code span { font: bold 16px Consolas, monospace; color: #6c83b0; }
+.glyph-code input { font: 14px/1.7 Consolas, monospace; color: #365086; }
+.glyph-code button, .glyph-empty button { color: var(--accent); font-weight: 500; padding: 5px; }
+.glyph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(122px, 100%), 1fr));
+    gap: 12px;
+}
+.glyph-size-16 { --mob-icon-size: 16px; }
+.glyph-size-24 { --mob-icon-size: 24px; }
+.glyph-size-32 { --mob-icon-size: 32px; }
+.glyph-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 112px;
+    padding: 12px 5px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 2px 5px #233c7006;
+    font-size: 13px;
+    transition: border-color .16s, box-shadow .16s, background-color .16s;
+}
+.glyph-grid [docs-glyph] { display: grid; place-items: center; height: 36px; color: #283953; }
+.glyph-grid .circular .path { stroke: currentColor; stroke-width: 4; stroke-dasharray: 90 130; stroke-linecap: round; }
+.glyph-grid button.is-selected { background: #f1f6ff; border-color: #9cb9ff; }
+.glyph-grid button:hover { border-color: #91afff; box-shadow: 0 4px 14px #305ff316; }
+.glyph-grid :is(button:hover, button.is-selected, button:focus-visible),
+.glyph-grid :is(button:hover, button.is-selected, button:focus-visible) [docs-glyph],
+.glyph-tabs button:hover, .glyph-sizes button:hover { color: var(--accent); }
+.glyph-empty { text-align: center; padding: 48px 0; color: var(--muted); --mob-icon-size: 32px; }
+.glyph-empty mob-icon-search { justify-content: center; }
+@media (max-width: 540px) {
+    .glyph-tools { gap: 12px; }
+    .glyph-sizes { width: 100%; }
+    .glyph-sizes button { flex: 1; }
+    .glyph-tabs { gap: 4px; }
+    .glyph-tabs button { font-size: 13px; padding: 6px 7px; }
+    .glyph-code { padding: 8px; gap: 6px; }
+    .glyph-code span { display: none; }
+    .glyph-code input { font-size: 12px; }
+    .glyph-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
