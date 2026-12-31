@@ -27,15 +27,15 @@
 </style>
 <section class="mob-doc content" ng-controller="DrawerCtrl as ctrl">
 
+    <h2>Drawer 抽屉</h2>
     <div class="demo-section">
-        <h3>Drawer 抽屉</h3>
+        <h3>弹出方向</h3>
 
         <div class="demo-buttons">
-            {{ctrl.drawerOneInnerR.model}}
-            <button ng-click="ctrl.drawerOneFn()">Open Right Drawer</button>
-            <button ng-click="ctrl.drawerTwoFn()">Open Left Drawer</button>
-            <button ng-click="ctrl.drawerThreeFn()">Open Top Drawer</button>
-            <button ng-click="ctrl.drawerFourFn()">Open Bottom Drawer</button>
+            <button ng-click="ctrl.drawerOneFn()">从右侧打开</button>
+            <button ng-click="ctrl.drawerTwoFn()">从左侧打开</button>
+            <button ng-click="ctrl.drawerThreeFn()">从顶部打开</button>
+            <button ng-click="ctrl.drawerFourFn()">从底部打开</button>
         </div>
 
     </div>

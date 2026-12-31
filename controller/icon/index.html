@@ -1,33 +1,42 @@
-<section class="mob-doc content ignore" ng-controller="Icon as ctrl">
+<section class="mob-doc content icon-guide">
+    <h2>Icon 图标</h2>
+    <p>点击图标即可复制组件标签，粘贴到 HTML 模板中使用。</p>
 
-    <h2>ICON</h2>
-
-    <div class="mob-doc content" style="position: relative">
-        <mob-icon-calendar></mob-icon-calendar>
-        <mob-icon-caret-bottom></mob-icon-caret-bottom>
-        <mob-icon-caret-left></mob-icon-caret-left>
-        <mob-icon-caret-right></mob-icon-caret-right>
-        <mob-icon-caret-top></mob-icon-caret-top>
-        <mob-icon-check></mob-icon-check>
-        <mob-icon-circle-close></mob-icon-circle-close>
-        <mob-icon-clock></mob-icon-clock>
-        <mob-icon-close></mob-icon-close>
-        <mob-icon-decrease></mob-icon-decrease>
-        <mob-icon-delete></mob-icon-delete>
-        <mob-icon-document></mob-icon-document>
-        <mob-icon-document-add></mob-icon-document-add>
-        <mob-icon-double-arrow-left></mob-icon-double-arrow-left>
-        <mob-icon-double-arrow-right></mob-icon-double-arrow-right>
-        <mob-Icon-arrow-down></mob-Icon-arrow-down>
-        <mob-Icon-arrow-left></mob-Icon-arrow-left>
-        <mob-icon-arrow-right></mob-icon-arrow-right>
-        <mob-Icon-arrow-up></mob-Icon-arrow-up>
-        <mob-Icon-edit></mob-Icon-edit>
-        <mob-icon-increase></mob-icon-increase>
-        <mob-icon-invisible></mob-icon-invisible>
-        <mob-icon-loading></mob-icon-loading>
+    <div class="glyph-tools">
+        <label class="glyph-search">
+            <mob-icon-search aria-hidden="true"></mob-icon-search>
+            <input type="search" placeholder="搜索图标名称或用途" aria-label="搜索图标名称或用途"
+                   ng-model="icon.query" ng-change="icon.filter(icon.active)">
+        </label>
+        <div class="glyph-sizes" role="group" aria-label="预览尺寸" ng-init="icon.size=24">
+            <button type="button" ng-repeat="size in [16,24,32]" ng-click="icon.size=size"
+                    aria-pressed="{{icon.size===size}}">{{size}} px</button>
+        </div>
+    </div>
+    <div class="glyph-tabs" role="group" aria-label="图标分类">
+        <button type="button" ng-repeat="tab in icon.tabs" ng-click="icon.filter(tab)"
+                aria-pressed="{{icon.active===tab}}">{{tab}}</button>
+        <span aria-live="polite">{{icon.results.length}} 个图标</span>
+    </div>
+    <div class="glyph-code" ng-show="icon.results.length">
+        <span aria-hidden="true">&lt;/&gt;</span>
+        <input id="icon-markup" aria-label="组件标签" readonly ng-model="icon.selected.markup"
+               ng-click="$event.target.select()">
+        <button type="button" ng-click="icon.copy(icon.selected)" aria-live="polite">
+            {{icon.feedback || '复制代码'}}
+        </button>
+    </div>
+    <div class="glyph-grid" ng-class="'glyph-size-'+icon.size">
+        <button type="button" ng-repeat="item in icon.results track by item.name"
+                ng-click="icon.copy(item)" ng-class="{'is-selected':item===icon.selected}"
+                ng-attr-title="{{item.keywords}} · 点击复制" aria-label="复制 {{item.name}} {{item.keywords}}">
+            <span docs-glyph aria-hidden="true"></span>
+            <span>{{item===icon.selected && icon.feedback ? icon.feedback : item.name}}</span>
+        </button>
+    </div>
+    <div class="glyph-empty" ng-if="!icon.results.length">
         <mob-icon-search></mob-icon-search>
-        <mob-icon-visible></mob-icon-visible>
-        <mob-icon-warning></mob-icon-warning>
+        <p>当前分类下没有匹配的图标</p>
+        <button type="button" ng-click="icon.query=''; icon.filter(icon.tabs[0])">显示全部图标</button>
     </div>
 </section>

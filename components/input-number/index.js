@@ -1,4 +1,4 @@
-function controller($scope, $element, $transclude, $attrs, $compile) {
+function controller($element, uuId, $timeout) {
     const $ctrl = this;
     let timer = null;
 
@@ -244,7 +244,7 @@ function controller($scope, $element, $transclude, $attrs, $compile) {
 app
     .component('mobInputNumber', {
         templateUrl: './components/input-number/mob-input-number.html',
-        controller: controller,
+        controller: ['$element', 'uuId', '$timeout', controller],
         require: {
             ngModel: '?ngModel',
             form: '?^form'

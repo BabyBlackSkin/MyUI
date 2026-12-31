@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html ng-app="mobApp" lang="en">
+<html ng-app="mobApp" lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>MyUI · AngularJS 组件库</title>
 
     <script src="./jquery.js"></script>
     <script src="./angular-1.5.3/angular.min.js"></script>
@@ -39,7 +39,6 @@
     <script src="./controller/icon/index.js"></script>
     <script src="./controller/tree-select/index.js"></script>
     <script src="./controller/blog/index.js"></script>
-    <script src="./controller/date/index.js"></script>
     <script src="./controller/date-picker-pane/index.js"></script>
     <script src="./controller/date-picker/index.js"></script>
     <script src="./controller/table/index.js"></script>
@@ -272,7 +271,6 @@
 <!--    <script type="text/javascript" src="dayjs/index.js"></script>-->
     <script type="text/javascript" src="prism/prism.js" data-manual></script>
     <!-- 全局css样式 -->
-    <link rel="stylesheet" href="./css/router-view.css">
     <link rel="stylesheet" href="./css/mob.css">
     <link rel="stylesheet" href="./css/mob-doc.css">
     <link rel="stylesheet" href="./css/mob-popper.css">
@@ -285,7 +283,6 @@
 
 
 
-</head>
 <style>
 
     #tooltip {
@@ -309,137 +306,92 @@
         transform: rotate(45deg);
     }
 
-    :root {
-        --navigation-width: 300
-    }
-    html,body{
-        width: 100%;
-        height: 100%;
-    }
-    .contain {
-        display: flex;
-        height: 100%;
-    }
-
-    .navigation {
-        position: fixed;
-        width: 15vw;
-        padding: 20px 20px 30px 0;
-        height: 100vh;
-        overflow: auto;
-        background-color: #ffffff;
-        box-sizing: border-box;
-        /*z-index: 1;*/
-    }
-
-    .navigation .nav-item {
-        padding-left: 20px;
-        width: 100%;
-        height: 40px;
-        display: flex;
-        align-items: center;
-    }
-
-    .navigation .nav-item.group_title {
-        color: #a2a2a2;
-        padding-left: 40px;
-        font-size: .8rem;
-        margin-top: 20px;
-    }
-
-    .navigation .nav-item a {
-        display: flex;
-        box-sizing: border-box;
-        padding: 5px 20px;
-        width: 100%;
-        height: 40px;
-        color: #444;
-        align-items: center;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        font-weight: 400;
-        text-decoration: none;
-        transition: all var(--mob-transition-duration);
-        border-radius: 8px;
-    }
-
-    .navigation .nav-item a:hover {
-        color: var(--mob-active-text-color);
-    }
-
-    .navigation .nav-item.is_active a {
-        background-color: var(--mob-active-text-color-light);
-        color: var(--mob-active-text-color);
-    }
-
-    .main-container {
-        width: 95vw;
-        box-sizing: border-box;
-        padding:0 20px 0 20vw;
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-    }
-    /*@media (min-width: 1440px) {*/
-    footer {
-        padding: 32px;
-        background-color: white;
-    }
-    /*}*/
-    footer{
-        display: block !important;
-        z-index: 999;
-    }
-    footer .container{
-        margin: 0 auto;
-        max-width: 1140px;
-        text-align: center;
-    }
-    footer .message, footer .copyright{
-        line-height: 24px;
-        font-size: 14px;
-        font-weight: 500;
-        color: rgba(60, 60, 67, 0.78);
-    }
 </style>
-
-<body ng-controller="IndexCtrl as ctrl">
-<div class="contain" style="display: flex;">
-
-    <div class="navigation" style="z-index: 1">
-            <div class="nav-item" ng-repeat="item in menuList"
-                 ng-class="{'is_active':item.path === routPath, 'group_title':item.type === 1}">
-                <a href="{{'#' + item.path}}" ng-if="item.type !== 1">
-                    {{item.label}}
-                    <span ng-repeat="tag in item.tags" ng-class="'mob-tag tag-' + tag.type" ng-bind="tag.title"></span>
-                </a>
-                <span class="mob-unselect-text" ng-if="item.type === 1" ng-bind="item.label">
-
-            </span>
-            </div>
-    </div>
-
-    <div class="main-container">
-        <div >
-            <div ng-view="" class="view-animate-container" style="flex-shrink: 0;flex-grow: 1;min-height: auto">
+    <link rel="stylesheet" href="./css/site.css">
+    <link rel="stylesheet" href="./controller/icon/index.css">
+</head>
+<body ng-controller="DocsCtrl as docs" ng-cloak>
+<header class="site-head">
+    <div class="site-wrap head-row">
+        <a class="brand" href="#/home">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                <path fill="#356aff" d="M2 30V7q0-4 4-2l12 9 12-9q4-2 4 2v23h-8V17l-8 6-8-6v13Z"/>
+                <path fill="#81c6ff" d="M2 7q0-4 4-2l12 9-7 4-9-7Z"/>
+            </svg>MyUI
+        </a>
+        <nav aria-label="主导航">
+            <a href="#/home" ng-class="{active:docs.path==='/home'}">首页</a>
+            <a href="#/button" ng-class="{active:docs.isDoc}">组件</a>
+            <a href="#/experimental" ng-class="{active:docs.path==='/experimental'}">实验室</a>
+            <a href="#/blog" ng-class="{active:docs.path==='/blog'}">博客</a>
+        </nav>
+        <div class="site-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="docs-search" type="search" placeholder="搜索组件" aria-label="搜索组件" autocomplete="off"
+                   ng-model="docs.query" ng-change="docs.search()" ng-keydown="$event.key==='Enter' && docs.query && docs.go(docs.matches[0])">
+            <kbd ng-hide="docs.query">Ctrl K</kbd>
+            <div class="site-results" ng-if="docs.query" ng-mousedown="$event.preventDefault()">
+                <a ng-repeat="item in docs.matches" ng-href="#{{item.path}}" ng-click="docs.close()">{{item.name}} {{item.label}}</a>
+                <p ng-if="!docs.matches.length">没有找到匹配的组件</p>
             </div>
         </div>
-
-        <footer data-v-80147a0d="" data-v-8f7cd5e4="" class="VPFooter" style="z-index: 999">
-            <div data-v-80147a0d="" class="container"><p data-v-80147a0d="" class="message">
-                <a href="https://beian.miit.gov.cn/">苏ICP备2024078001号-1</a>
-            </p>
-                <p data-v-80147a0d="" class="copyright">Copyright © 2024-present BabyBlackSkin</p></div>
-        </footer>
-
     </div>
+</header>
+<div ng-class="{'docs-layout':docs.isDoc, 'site-wrap':docs.path!=='/home'}">
+    <button class="docs-menu" ng-if="docs.isDoc" ng-click="docs.menuOpen=!docs.menuOpen" aria-expanded="{{docs.menuOpen}}">☰　组件目录</button>
+    <aside ng-if="docs.isDoc" class="docs-side" ng-class="{open:docs.menuOpen}">
+        <nav ng-repeat="group in docs.groups">
+            <strong>{{group.title}}</strong>
+            <a ng-repeat="item in group.items" ng-href="#{{item.path}}" ng-class="{active:item===docs.current}" ng-click="docs.close()">
+                {{item.name}} {{item.label}} <small ng-if="item.status">{{item.status}}</small>
+            </a>
+        </nav>
+    </aside>
+    <main class="site-main">
+        <div class="docs-crumb" ng-if="docs.current"><a href="#/home">首页</a> / {{docs.current.category}} / {{docs.current.label}}</div>
+        <div ng-view class="site-view"></div>
+    </main>
 </div>
+<footer class="site-foot">
+    <span>Copyright © 2024–present BabyBlackSkin</span>
+    <a href="https://beian.miit.gov.cn/">苏ICP备2024078001号-1</a>
+</footer>
 
 <script type="text/ng-template" id="home">
-    <div style="display: flex;width: 100%;height: 100%;justify-content: center;box-sizing: border-box;padding-top: 100px">
-        <h1 style="margin-top:20px;font-weight:bold;background:var(--mob-ui-title-background);-webkit-text-fill-color:var(--mob-ui-title-color);background-clip:text;" >基于Angular1.5.3开发的UI框架 </h1>
-    </div>
+    <section class="site-hero">
+        <div class="site-wrap hero-row">
+            <div>
+                <h1>MyUI</h1>
+                <h2>AngularJS 组件库</h2>
+                <p>基于 AngularJS 1.5.3，为后台管理系统提供易用的界面组件。</p>
+                <div class="hero-actions">
+                    <a href="#/button">浏览组件 <span>→</span></a>
+                    <a href="#/icon"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><circle cx="15" cy="5" r="3"/><path d="M5 11l4 7H1Z"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>图标库</a>
+                </div>
+            </div>
+            <img src="./css/hero.svg" alt="">
+        </div>
+    </section>
+    <section class="site-wrap gallery">
+        <div class="gallery-heading">
+            <h2>{{all ? '全部组件' : '常用组件'}}</h2>
+            <button ng-click="all=!all">{{all ? '返回常用组件' : '全部组件'}} <span>{{all ? '↑' : '→'}}</span></button>
+        </div>
+        <div class="gallery-grid" ng-if="!all">
+            <a ng-repeat="item in docs.featured" ng-href="#{{item.path}}">
+                <div class="preview" ng-class="'preview-'+item.id" aria-hidden="true">
+                    <i></i><b></b>
+                </div>
+                <div class="gallery-label">{{item.name}} <span>{{item.label}}</span></div>
+            </a>
+        </div>
+        <div ng-if="all" class="full-list">
+            <div ng-repeat="group in docs.groups">
+                <h3>{{group.title}}</h3>
+                <a ng-repeat="item in group.items" ng-href="#{{item.path}}">{{item.name}} {{item.label}}</a>
+            </div>
+        </div>
+    </section>
 </script>
 
 </body>
@@ -476,52 +428,25 @@
             return {
                 scope: true,
                 restrict: 'A',
-                compile: function () {
-                    return function (scope, element) {
-                        let code = $(element[0]).children('code')[0]
-                        Object.assign(code.style, {
-                            width: '100%',
-                            height: 0,
-                            padding: 0
-                        })
-                        let id = uuId.newUUID()
-                        code.setAttribute('id', id)
-                        Prism.highlightElement(code, false)
-                        element[0].appendChild($compile(`<div class="show-code"><mob-button text ng-click="showCode($event, '${id}')">查看代码</mob-buttontext></div>`)(scope)[0])
-                    }
-                },
-                controller: function ($scope, $element) {
-                    $scope.showCode = function (e, id) {
-                        $scope.show = !$scope.show
-                        console.log(id)
-                        if ($scope.show) {
-                            $($element[0]).children('.show-code')[0].style.borderTop = '1px solid #ededed'
-                            let code = document.getElementById(id)
-                            code.style.height = 'auto'
-                            let {height} = code.getBoundingClientRect()
-                            code.style.height = 0
-                            code.offsetHeight
-                            Object.assign(code.style, {
-                                height: `calc(${height}px + 2rem)`,
-                                opacity: 1,
-                                padding: 1 + 'rem'
-                            })
-                        } else {
-                            $($element[0]).children('.show-code')[0].style.borderTop = 'none'
-                            let code = document.getElementById(id)
-                            Object.assign(code.style, {
-                                opacity: 0,
-                                height: 0,
-                                padding: 0
-                            })
-                        }
-                    }
+                link: function (scope, element) {
+                    const code = element[0].querySelector('code');
+                    if (!code) return;
+                    code.id = uuId.newUUID();
+                    Prism.highlightElement(code, false);
+                    scope.expanded = false;
+                    code.hidden = true;
+                    scope.toggleExample = function () {
+                        scope.expanded = !scope.expanded;
+                        code.hidden = !scope.expanded;
+                    };
+                    const toggle = $compile(`<button type="button" class="show-code"
+                        aria-expanded="{{expanded}}" aria-controls="${code.id}" ng-click="toggleExample()">
+                        <span aria-hidden="true">&lt;/&gt;</span>{{expanded ? '收起代码' : '查看代码'}}
+                    </button>`)(scope);
+                    element.append(toggle);
                 }
             };
-        })
-    ;
-
-
+        });
     app
         .factory('attrHelp', [function () {
             return {

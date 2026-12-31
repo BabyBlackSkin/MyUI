@@ -37,6 +37,9 @@
         // 抽屉 / 对话框类
         DRAWER: 2000,
         DRAWER_BASE: 2000,
+        DIALOG: 2000,
+        TOOLTIP: 2000,
+        LOADING: 2000,
 
         MAXIMUM: 9999
     };
@@ -88,6 +91,9 @@
                 NOTIFICATION:  Z_INDEX_LEVELS.NOTIFICATION_BASE,
                 MESSAGE_BOX:   Z_INDEX_LEVELS.MESSAGE_BOX_BASE,
                 DRAWER:      Z_INDEX_LEVELS.DRAWER_BASE,
+                DIALOG:      Z_INDEX_LEVELS.DIALOG,
+                TOOLTIP:     Z_INDEX_LEVELS.TOOLTIP,
+                LOADING:     Z_INDEX_LEVELS.LOADING,
                 BOOTSTRAP:   Z_INDEX_LEVELS.BOOTSTRAP,
                 // 兼容旧调用
                 MODEL:       Z_INDEX_LEVELS.BOOTSTRAP,
@@ -158,8 +164,8 @@
             const instance = this.stack.get(instanceId);
             if (!instance) return 0;
 
-            globalCounter++;
-            const newZIndex = instance.zIndex = Z_INDEX_LEVELS.NORMAL + globalCounter;
+            // 置顶时沿用注册时的基础层级，避免从 2000 以上降到普通元素层级。
+            const newZIndex = instance.zIndex = this.getBaseLevel(instance.type) + ++globalCounter;
 
             if (instance.element && instance.element.style) {
                 instance.element.style.zIndex = newZIndex;

@@ -243,10 +243,10 @@ function controller($scope, $element, $attrs, $q, attrHelp) {
     this.initWatcher = function () {
         $scope.$watchCollection(() => {
             return _that.model
-        }, function (newValue, oldValue) {
+        }, (newValue, oldValue) => {
             if (_that.loadStatus === 0) {
                 // 判断是不是被嵌入到treeSelect中，如果是，则由treeSelect完成回调
-                if ($scope.$parent.$ctrl && $scope.$parent.$ctrl.$type === 'mobTreeSelect') {
+                if (!angular.isFunction(this.load) || ($scope.$parent.$ctrl && $scope.$parent.$ctrl.$type === 'mobTreeSelect')) {
                     // NoThing To Do
                     return
                 } else {

@@ -176,85 +176,78 @@ app.config(['$logProvider', '$routeProvider', function ($logProvider, $routeProv
         })
         .otherwise({redirectTo: '/home'})
 }]);
-app.run(['$rootScope', '$log', '$animate', function ($rootScope, $log, $animate) {
-    let ngViewAnimation = {
-        enter: function (element, done) {
-            $animate.animate(element, {
-                event: 'enter',
-                structural: true
-            }).then(done);
-        },
-        leave: function (element, done) {
-            $animate.animate(element, {
-                event: 'leave',
-                structural: true
-            }).then(done);
+// 首页、搜索和文档导航共用一份组件目录。
+app.controller('DocsCtrl', function ($scope, $location, $document, $window) {
+    const docs = this;
+    docs.groups = [
+        { title: '基础组件', items: [
+            ['button', 'Button', '按钮'], ['icon', 'Icon', '图标'], ['popper', 'Popper', '容器']
+        ]},
+        { title: '表单组件', items: [
+            ['input', 'Input', '输入框'], ['inputTag', 'InputTag', '标签输入框'],
+            ['inputNumber', 'InputNumber', '数字输入框'], ['radio', 'Radio', '单选框'],
+            ['checkBox', 'Checkbox', '多选框'], ['select', 'Select', '选择器'],
+            ['treeSelect', 'TreeSelect', '树形选择器'], ['switch', 'Switch', '开关'],
+            ['form', 'Form', '表单', '开发中'], ['transfer', 'Transfer', '穿梭框']
+        ]},
+        { title: '日期与时间', items: [
+            ['datePickerPane', 'DatePickerPane', '日期面板'],
+            ['datePicker', 'DatePicker', '日期选择器'], ['timeSpinner', 'TimeSpinner', '时间面板'],
+            ['timePicker', 'TimePicker', '时间选择器'], ['dateTimePicker', 'DateTimePicker', '日期时间选择器']
+        ]},
+        { title: '数据展示', items: [
+            ['table', 'Table', '表格'], ['tree', 'Tree', '树形控件'], ['pagination', 'Pagination', '分页'],
+            ['collapse', 'Collapse', '折叠面板'], ['empty', 'Empty', '空状态'],
+            ['progress', 'Progress', '进度条'], ['segmented', 'Segmented', '分段控制器'],
+            ['skeleton', 'Skeleton', '骨架屏'], ['tag', 'Tag', '标签'], ['descriptions', 'Descriptions', '描述列表']
+        ]},
+        { title: '反馈组件', items: [
+            ['drawer', 'Drawer', '抽屉'], ['dialog', 'Dialog', '对话框'], ['message-box', 'MessageBox', '消息弹出层'],
+            ['message', 'Message', '消息提示'], ['notification', 'Notification', '通知'],
+            ['z-index-demo', 'Z-Index', '层级管理器', '实验性']
+        ]}
+    ];
+    const components = [];
+    docs.groups.forEach(group => {
+        group.items = group.items.map(([id, name, label, status]) => {
+            const item = {id, name, label, status, path: '/' + id, category: group.title};
+            components.push(item);
+            return item;
+        });
+    });
+    docs.featured = ['button', 'input', 'switch', 'datePicker', 'table', 'select', 'progress', 'dialog']
+        .map(id => components.find(item => item.id === id));
+    docs.search = function () {
+        const query = docs.query.toLowerCase().replace(/\s/g, '');
+        docs.matches = components.filter(item => (item.name + item.label).toLowerCase().includes(query));
+    };
+    docs.close = function () {
+        docs.query = '';
+        docs.menuOpen = false;
+    };
+    docs.go = function (item) {
+        if (item) {
+            $location.path(item.path);
+            docs.close();
         }
     };
-
-    $rootScope.menuList = [
-        {label: 'Blog', path: '/blog'},
-        {label: '实验性', path: '/experimental', tags: [{title:'experimental', type:'primary'}]},
-        {label: 'Home', path: '/home'},
-        {label: 'Basic', type: 1},
-        {label: 'ICON', path: '/icon'},
-        {label: 'Button 按钮', path: '/button'},
-        {label: 'Form', type: 1},
-        {label: 'popper容器', path: '/popper', },
-        {label: 'Input输入框', path: '/input'},
-        {label: 'InputTag 标签输入框', path: '/inputTag'},
-        {label: 'Input Number 输入框', path: '/inputNumber'},
-        {label: 'Radio单选框', path: '/radio'},
-        {label: 'CheckBox多选框', path: '/checkBox'},
-        {label: 'Select选择器', path: '/select'},
-        {label: 'TreeSelect选择器', path: '/treeSelect'},
-        {label: 'Switch开关', path: '/switch'},
-        {label: 'Tree树形控件', path: '/tree'},
-        {label: 'Form表单', path: '/form', tags: [{title:'developing', type:'danger'}]},
-        {label: 'Date日历', path: '/date', tags: [{title:'developing', type:'danger'}]},
-        {label: 'DatePickerPane 日期面板', path: '/datePickerPane'},
-        {label: 'DatePicker 日期选择器', path: '/datePicker'},
-        {label: 'TimeSpinner 时间面板', path: '/timeSpinner'},
-        {label: 'TimePicker 时间选择器', path: '/timePicker'},
-        {label: 'DateTimePicker 日期时间选择器', path: '/dateTimePicker'},
-        // {label: 'DateTimepicker时间选择器', path: '/timepicker', tags: [{title:'developing', type:'danger'}]},
-        {label: 'Data数据展示', type: 1},
-        {label: 'Table表格', path: '/table'},
-        {label: 'Transfer 穿梭框', path: '/transfer'},
-        {label: 'Pagination 分页', path: '/pagination'},
-        {label: 'Collapse 折叠面板', path: '/collapse'},
-        {label: 'Empty 空状态', path: '/empty'},
-        {label: 'Progress 进度条', path: '/progress'},
-        {label: 'Segmented 分段控制器', path: '/segmented'},
-        {label: 'Skeleton 骨架屏', path: '/skeleton'},
-        {label: 'FeedBack反馈组件', type: 1},
-        {label: 'drawer 抽屉', path: '/drawer'},
-        {label: 'Dialog 对话框', path: '/dialog'},
-        {label: 'Tag 标签', path: '/tag'},
-        {label: 'Z-Index 管理器', path: '/z-index-demo', tags: [{title:'experimental', type:'primary'}]},
-        {label: 'MessageBox 消息弹出层', path: '/message-box'},
-        {label: 'Message 消息提示', path: '/message'},
-        {label: 'Notification 通知', path: '/notification'},
-        {label: 'Descriptions 描述', path: '/descriptions'},
-    ]
-    //通过$on为$rootScope添加路由事件
-    $rootScope.$on('$routeChangeSuccess', function (event, current, previous) {
-        // $log.debug('successfully changed routes');
-
-        $rootScope.routPath = current.$$route.originalPath
-        // $log.debug(event);
-        // $log.debug(current);
-        // $log.debug(previous);
-
-        $animate.on('ngView', ngViewAnimation);
+    function shortcuts(event) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            $document[0].getElementById('docs-search').focus();
+        }
+        if (event.key === 'Escape') {
+            $scope.$evalAsync(docs.close);
+        }
+    }
+    $document.on('keydown', shortcuts);
+    $scope.$on('$destroy', () => $document.off('keydown', shortcuts));
+    $scope.$on('$routeChangeSuccess', function () {
+        docs.close();
+        docs.path = $location.path();
+        docs.current = components.find(item => item.path === docs.path);
+        docs.isDoc = !!docs.current || docs.path === '/timepicker';
+        $document[0].title = 'MyUI · ' + (docs.current ? docs.current.name + ' ' + docs.current.label : 'AngularJS 组件库');
+        $window.scrollTo(0, 0);
     });
-
-    $rootScope.$on('$routeChangeError', function (event, current, previous, rejection) {
-        $log.debug('error changing routes');
-        // $log.debug(event);
-        // $log.debug(current);
-        // $log.debug(previous);
-        // $log.debug(rejection);
-    });
-}])
-;
+});
