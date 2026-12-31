@@ -1,9 +1,9 @@
 .mob-collapse-item .mob-collapse-item__header {
     display: flex;
     width: 100%;
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
     height: var(--mob-collapse-header-height);
-    padding: 0 8px 0 0;
+    padding: 0 var(--mob-space-8) 0 0;
     margin: 0;
     border-top: 1px solid var(--mob-collapse-border-color);
     border-bottom-color: transparent;

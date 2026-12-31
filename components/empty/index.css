@@ -1,23 +1,23 @@
 .mob-empty {
-    --mob-empty-padding: 40px 0;
+    --mob-empty-padding: var(--mob-space-40) 0;
     --mob-empty-image-width: 160px;
-    --mob-empty-description-margin-top: 20px;
-    --mob-empty-bottom-margin-top: 20px;
+    --mob-empty-description-margin-top: var(--mob-space-20);
+    --mob-empty-bottom-margin-top: var(--mob-space-20);
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
 
-    --el-empty-fill-color-0: var(--mob-blank-light-fill-color);
-    --el-empty-fill-color-1: #fcfcfd;
-    --el-empty-fill-color-2: #f8f9fb;
-    --el-empty-fill-color-3: #f7f8fc;
-    --el-empty-fill-color-4: #eeeff3;
-    --el-empty-fill-color-5: #edeef2;
-    --el-empty-fill-color-6: #e9ebef;
-    --el-empty-fill-color-7: #e5e7e9;
-    --el-empty-fill-color-8: #e0e3e9;
-    --el-empty-fill-color-9: #d5d7de;
+    --mob-empty-fill-color-0: var(--mob-blank-light-fill-color);
+    --mob-empty-fill-color-1: #fcfcfd;
+    --mob-empty-fill-color-2: #f8f9fb;
+    --mob-empty-fill-color-3: #f7f8fc;
+    --mob-empty-fill-color-4: #eeeff3;
+    --mob-empty-fill-color-5: #edeef2;
+    --mob-empty-fill-color-6: #e9ebef;
+    --mob-empty-fill-color-7: #e5e7e9;
+    --mob-empty-fill-color-8: #e0e3e9;
+    --mob-empty-fill-color-9: #d5d7de;
 }
 
 .mob-empty .mob-empty__image {

@@ -1,14 +1,14 @@
 .mob-form-table {
     width: 100%;
-    margin-bottom: 20px;
-    border: 1px solid #EBEEF5;
+    margin-bottom: var(--mob-space-20);
+    border: 1px solid var(--mob-lighter-border-color);
 }
 .mob-form-table thead {
-    color: #909399
+    color: var(--mob-secondary-text-color)
 }
 
 .mob-form-table tr {
-    background-color: #FFFFFF;
+    background-color: var(--mob-base-background-color);
 }
 .mob-form-table tr td{
     height: 1px;
@@ -20,5 +20,5 @@
     /*border-right: none;*/
 }
 .mob-form-table .mob-input .mob-input__wrapper,.mob-form-table .mob-input .mob-input__inner {
-    background-color: #f6f6f6;
+    background-color: var(--mob-light-fill-color);
 }

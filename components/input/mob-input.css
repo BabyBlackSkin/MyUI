@@ -13,25 +13,25 @@
     width: 100%;
     display: flex;
     align-items: center;
-    background-color: #fff;
+    background-color: var(--mob-base-background-color);
     background-image: none;
-    border-radius: 4px;
-    border: 1px solid #dcdfe6;
+    border-radius: var(--mob-radius-control);
+    border: 1px solid var(--mob-border-color);
     box-sizing: border-box;
-    transition: border-color var(--mob-transition-duration) cubic-bezier(.645, .045, .355, 1);
+    transition: border-color var(--mob-transition-duration) var(--mob-transition-animate), box-shadow var(--mob-transition-duration);
     color: var(--mob-input-color);
-    padding: 0 15px;
 }
 
 .mob-input .mob-input__wrapper:focus-within {
     outline: none;
-    border-color: var(--mob-active-border-color)
+    border-color: var(--mob-active-border-color);
+    box-shadow: var(--mob-box-shadow-focus);
 }
 
 .mob-input .mob-input__inner {
-    background-color: #fff;
+    background-color: var(--mob-base-background-color);
     background-image: none;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-control);
     border: none;
     box-sizing: border-box;
     color: var(--mob-input-color);
@@ -45,7 +45,7 @@
 
 
 .mob-input .mob-input__wrapper {
-    padding: 0 11px;
+    padding: 0 var(--mob-control-padding-x);
 }
 
 .mob-input .mob-input_clear {
@@ -74,7 +74,7 @@
     display: flex;
 }
 .mob-input .mob-input__prefix-inner .mob-icon{
-    margin: 0 8px 0 0;
+    margin: 0 var(--mob-space-8) 0 0;
 }
 
 
@@ -86,7 +86,7 @@
     justify-content: center;
     align-items: center;
     transition: all var(--mob-transition-duration);
-    margin-left: 8px;
+    margin-left: var(--mob-space-8);
 }
 
 /* clearable样式 */
@@ -138,13 +138,13 @@
 
 /* 插槽 */
 .mob-input .mob-input_prepend,.mob-input .mob-input_append{
-    border-radius: 4px;
+    border-radius: var(--mob-radius-control);
     background-color: var(--mob-light-fill-color);
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--mob-border-color);
-    padding: 0 20px;
+    padding: 0 var(--mob-space-20);
     box-sizing: border-box;
 }
 .mob-input .mob-input_prepend .mob-icon,.mob-input .mob-input_append .mob-icon{

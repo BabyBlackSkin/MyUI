@@ -26,7 +26,7 @@ mob-switch {
     min-width: 40px;
     height: calc(var(--mob-switch-height) - 2px);
     border: 1px solid var(--mob-border-color);
-    border-radius: 10px;
+    border-radius: var(--mob-radius-round);
     cursor: pointer;
     transition: all var(--mob-transition-duration) var(--mob-transition-animate);
 }
@@ -68,7 +68,7 @@ mob-switch {
 .mob-switch .mob-switch-core .mob-switch__inner .mob-switch__inner_prompt {
     text-wrap: nowrap;
     font-size: .7rem;
-    padding: 2px;
+    padding: var(--mob-space-2);
 
     width: 100%;
     overflow: hidden; /*内容超出后隐藏*/
@@ -82,11 +82,11 @@ mob-switch {
 }
 
 .mob-switch .mob-switch__tips_text.left {
-    margin-right: 5px;
+    margin-right: var(--mob-space-4);
 }
 
 .mob-switch .mob-switch__tips_text.right {
-    margin-left: 5px;
+    margin-left: var(--mob-space-4);
 }
 
 .mob-switch .mob-switch__tips_text {

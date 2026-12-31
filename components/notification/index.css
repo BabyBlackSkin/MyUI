@@ -10,11 +10,11 @@ mob-notification {
     display: flex;
     align-items: flex-start;
     width: 100%;
-    padding: 14px 26px 14px 13px;
-    border-radius: 8px;
+    padding: var(--mob-space-16) var(--mob-space-32) var(--mob-space-16) var(--mob-space-16);
+    border-radius: var(--mob-radius-panel);
     box-sizing: border-box;
     border: 1px solid var(--mob-light-border-color);
-    background-color: #ffffff;
+    background-color: var(--mob-overlay-background-color);
     box-shadow: var(--mob-box-shadow-light);
     position: relative;
     overflow: hidden;
@@ -84,8 +84,8 @@ mob-notification {
 .mob-notification__group {
     flex: 1;
     min-width: 0;
-    margin-left: 13px;
-    margin-right: 8px;
+    margin-left: var(--mob-space-12);
+    margin-right: var(--mob-space-8);
     position: relative;
 }
 
@@ -102,7 +102,7 @@ mob-notification {
 .mob-notification__content {
     font-size: 14px;
     line-height: 24px;
-    margin: 6px 0 0;
+    margin: var(--mob-space-6) 0 0;
     color: var(--mob-regular-text-color);
 }
 
@@ -122,14 +122,14 @@ mob-notification {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 2px;
+    padding: var(--mob-space-2);
     color: var(--mob-secondary-text-color);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 20px;
     height: 20px;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-small);
     transition: color 0.2s;
 }
 

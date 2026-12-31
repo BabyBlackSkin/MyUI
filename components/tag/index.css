@@ -19,14 +19,14 @@ mob-tag {
 
     --mob-tag-danger-bg-color: var(--mob-danger-light-color9);
     --mob-tag-danger-text-color: var(--mob-danger-color);
-    --mob-tag-danger-border-color: var( --mob-danger-light-color8);
+    --mob-tag-danger-border-color: var(--mob-danger-light-color8);
 
 
 }
 
 
 mob-tag .mob-tag {
-    padding: 0 9px;
+    padding: 0 var(--mob-space-8);
 }
 
 mob-tag .mob-tag, mob-tag ng-transclude {
@@ -39,7 +39,7 @@ mob-tag .mob-tag, mob-tag ng-transclude {
     line-height: 1;
     font-size: var(--mob-tag-default-font-size);
     font-weight: 500;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-small);
 }
 
 .mob-tag span {

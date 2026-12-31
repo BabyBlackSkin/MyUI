@@ -3,7 +3,6 @@ mob-checkbox-group .mob-checkbox {
     /* width: 100%; */
     height:var(--mob-check-box-height);
     align-items: center;
-    margin-right: 20px;
     font-size: 14px;
 }
 mob-check-box {
@@ -23,8 +22,8 @@ mob-check-box * {
 
 .mob-checkbox.is_border .mob-checkbox__wrapper {
     border: 1px solid var(--mob-border-color);
-    padding: 12px;
-    border-radius: 4px;
+    padding: 0 var(--mob-control-padding-x);
+    border-radius: var(--mob-radius-control);
 }
 
 .mob-checkbox .mob-checkbox__wrapper {
@@ -35,7 +34,7 @@ mob-check-box * {
     flex-shrink: 0;
     align-items: center;
     cursor: pointer;
-    transition: backgroundColor .3s ease-in;
+    transition: background-color var(--mob-transition-duration) ease-in;
 }
 
 .mob-checkbox .mob-checkbox__inner {
@@ -44,7 +43,7 @@ mob-check-box * {
     display: inline-flex;
     align-items: center;
     /* cursor: pointer; */
-    transition: backgroundColor .3s ease-in;
+    transition: background-color var(--mob-transition-duration) ease-in;
 }
 
 .mob-checkbox .mob-checkbox__square {
@@ -54,7 +53,7 @@ mob-check-box * {
     align-items: center;
     width: 14px;
     height: 14px;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-small);
     border: 1px solid var(--mob-border-color);
     /*border-radius: 50%;*/
     transition: all var(--mob-transition-duration) ease-in;
@@ -65,7 +64,7 @@ mob-check-box * {
 .mob-checkbox:not(.mob-checkbox.is_disabled):hover .mob-checkbox__square,
 .mob-checkbox.is_border:not(.mob-checkbox.is_disabled):hover .mob-checkbox__wrapper {
     border: 1px solid var(--mob-active-border-color);
-    box-shadow: 0 0 0 2px var(--mob-primary-light-color6);
+    box-shadow: var(--mob-box-shadow-focus);
 }
 
 .mob-checkbox .mob-checkbox__square::before {
@@ -96,7 +95,7 @@ mob-check-box * {
 .mob-checkbox .mob-checkbox__label {
     box-sizing: border-box;
     white-space: nowrap;
-    padding-left: 4px;
+    padding-left: var(--mob-space-4);
 }
 
 /* 激活时 */
@@ -107,7 +106,7 @@ mob-check-box * {
 
 .mob-checkbox .mob-checkbox__original.is_active + .mob-checkbox__square::before {
     transform: rotate(45deg) scaleY(1);
-    border-color: #fff;
+    border-color: var(--mob-basic-white-color);
 }
 
 .mob-checkbox:not(.mob-checkbox.is_disabled) .mob-checkbox__wrapper:has(.mob-checkbox__original.is_active) .mob-checkbox__label {
@@ -125,7 +124,7 @@ mob-check-box * {
 }
 
 .mob-checkbox.is_indeterminate .mob-checkbox__square::before {
-    border-color: #fff;
+    border-color: var(--mob-basic-white-color);
     margin-top: 0;
     content: '';
     display: inline-block;

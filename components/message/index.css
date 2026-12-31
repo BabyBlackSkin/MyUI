@@ -3,7 +3,7 @@
     position: fixed;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--mob-space-12);
     pointer-events: none;
     z-index: 3000;
     max-width: calc(100vw - 40px);
@@ -65,16 +65,16 @@ mob-message {
 .mob-message {
     display: inline-flex;
     align-items: center;
-    padding: 11px 16px;
-    background-color: #ffffff;
-    border-radius: 8px;
+    padding: var(--mob-space-12) var(--mob-space-16);
+    background-color: var(--mob-overlay-background-color);
+    border-radius: var(--mob-radius-panel);
     border: 1px solid var(--mob-light-border-color);
     box-shadow: var(--mob-box-shadow-light);
     pointer-events: auto;
     min-width: 280px;
     max-width: 420px;
     box-sizing: border-box;
-    gap: 10px;
+    gap: var(--mob-space-8);
 
     /* 进场初始状态：透明 + 向上偏移 */
     opacity: 0;
@@ -149,7 +149,7 @@ mob-message {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 2px;
+    padding: var(--mob-space-2);
     color: var(--mob-secondary-text-color);
     display: inline-flex;
     align-items: center;
@@ -157,9 +157,9 @@ mob-message {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-small);
     transition: color 0.2s, background-color 0.2s;
-    margin-left: 4px;
+    margin-left: var(--mob-space-4);
 }
 
 .mob-message__close:hover {

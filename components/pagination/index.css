@@ -23,11 +23,11 @@
 
 .mob-pagination mob-select {
     width: 100px;
-    margin: 0 8px;
+    margin: 0 var(--mob-space-8);
 }
 .mob-pagination .mob-button {
     aspect-ratio: 1;
-    padding: 12px;
+    padding: var(--mob-space-12);
     height: var(--mob-pagination-height);
 }
 
@@ -48,7 +48,7 @@
     /*text-align: center;*/
     color: var(--mob-primary-text-color);
     box-sizing: border-box;
-    padding: 0 4px;
+    padding: 0 var(--mob-space-4);
     cursor: pointer;
 }
 
@@ -58,7 +58,7 @@
 }
 
 .mob-pagination.background li {
-    margin: 0 4px;
+    margin: 0 var(--mob-space-4);
     background-color: var(--mob-light-fill-color);
 }
 

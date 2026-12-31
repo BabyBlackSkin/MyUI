@@ -1,13 +1,13 @@
 /* DatePickerPane 日期面板 */
 mob-date-picker-pane {
     display: block;
-    width: var(--date-picker-pane-width);
+    width: var(--mob-date-picker-pane-width);
     user-select: none;
     color: var(--mob-regular-text-color);
 }
 
 mob-date-picker-pane .mob-date-picker-pane {
-    padding: 8px 4px 12px;
+    padding: var(--mob-space-8) var(--mob-space-4) var(--mob-space-12);
 }
 
 mob-date-picker-pane .mob-date-picker-pane.is-disabled {
@@ -26,7 +26,7 @@ mob-date-picker-pane .mob-date-picker-pane.is-disabled .mob-date-picker__calenda
 mob-date-picker-pane .mob-date-picker__header {
     display: flex;
     justify-content: center;
-    margin-bottom: 8px;
+    margin-bottom: var(--mob-space-8);
 }
 
 mob-date-picker-pane .mob-date-picker__header__container {
@@ -45,7 +45,7 @@ mob-date-picker-pane .mob-date-picker-pane.has-week-number .mob-date-picker__bod
 mob-date-picker-pane .mob-date-picker__header-btns {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--mob-space-4);
 }
 
 mob-date-picker-pane .mob-date-picker__header .btn {
@@ -61,13 +61,13 @@ mob-date-picker-pane .mob-date-picker__header .btn:hover {
 /* range 双面板内侧箭头禁用 */
 mob-date-picker-pane .mob-date-picker__header .btn.is-disabled {
     cursor: not-allowed;
-    color: var(--mob-placeholder-text-color, #c0c4cc);
+    color: var(--mob-placeholder-text-color);
     pointer-events: none;
     opacity: 0.45;
 }
 
 mob-date-picker-pane .mob-date-picker__header .btn.is-disabled:hover {
-    color: var(--mob-placeholder-text-color, #c0c4cc);
+    color: var(--mob-placeholder-text-color);
 }
 
 mob-date-picker-pane .mob-date-picker__header_title {
@@ -75,7 +75,7 @@ mob-date-picker-pane .mob-date-picker__header_title {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: var(--mob-space-8);
 }
 
 mob-date-picker-pane .mob-date-picker__header_title span {
@@ -106,7 +106,7 @@ mob-date-picker-pane .mob-date-picker-pane.date.has-week-number .mob-date-picker
 mob-date-picker-pane .mob-date-picker__body_header {
     font-size: 14px;
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: var(--mob-space-4);
 }
 
 mob-date-picker-pane .mob-date-picker__body_header span {
@@ -163,7 +163,7 @@ mob-date-picker-pane .mob-date-picker__calendar-row .selected span {
 }
 
 mob-date-picker-pane .mob-date-picker__calendar-row .disabled {
-    color: var(--mob-placeholder-text-color, #c0c4cc);
+    color: var(--mob-placeholder-text-color);
     cursor: not-allowed;
 }
 
@@ -181,14 +181,14 @@ mob-date-picker-pane .mob-date-picker__calendar-row .selected.disabled span {
 
 mob-date-picker-pane .mob-date-picker__calendar-row.is-week-selected {
     background-color: var(--mob-extra-lighter-border-color);
-    border-radius: 4px;
+    border-radius: var(--mob-radius-small);
 }
 
 /* ----- range 区间高亮（date / month / year 同一套） ----- */
 mob-date-picker-pane .mob-date-picker__calendar-row > div.range-start,
 mob-date-picker-pane .mob-date-picker__calendar-row > div.range-end,
 mob-date-picker-pane .mob-date-picker__calendar-row > div.in-range {
-    background-color: var(--mob-fill-color-light, #f2f6fc);
+    background-color: var(--mob-fill-color-light);
 }
 
 /* 日起始：左半圆 / 右直角 */
@@ -243,7 +243,7 @@ mob-date-picker-pane .mob-date-picker-pane.year .year-grid {
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(4, 73.5px);
-    row-gap: 8px;
+    row-gap: var(--mob-space-8);
 }
 
 mob-date-picker-pane .mob-date-picker-pane.month .month-grid > div,
@@ -272,6 +272,6 @@ mob-date-picker-pane .mob-date-picker-pane.year .year-grid .selected span {
 
 mob-date-picker-pane .mob-date-picker-pane.month .month-grid .disabled,
 mob-date-picker-pane .mob-date-picker-pane.year .year-grid .disabled {
-    color: var(--mob-placeholder-text-color, #c0c4cc);
+    color: var(--mob-placeholder-text-color);
     cursor: not-allowed;
 }

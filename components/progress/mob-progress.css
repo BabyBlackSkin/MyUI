@@ -1,4 +1,5 @@
 mob-progress {
+    --mob-progress-highlight-rgb: 255, 255, 255;
     display: inline-block;
     width: 100%;
 }
@@ -20,7 +21,7 @@ mob-progress {
 }
 
 .mob-progress--line .mob-progress-bar__outer {
-    border-radius: 100px;
+    border-radius: var(--mob-radius-round);
     background-color: var(--mob-light-border-color);
     overflow: hidden;
     position: relative;
@@ -32,7 +33,7 @@ mob-progress {
     left: 0;
     top: 0;
     height: 100%;
-    border-radius: 100px;
+    border-radius: var(--mob-radius-round);
     background-color: var(--mob-primary-color);
     text-align: right;
     line-height: 1;
@@ -51,11 +52,11 @@ mob-progress {
     height: 100%;
     background: linear-gradient(
             90deg,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.15) 20%,
-            rgba(255, 255, 255, 0.55) 50%,
-            rgba(255, 255, 255, 0.15) 80%,
-            rgba(255, 255, 255, 0) 100%
+            rgba(var(--mob-progress-highlight-rgb), 0) 0%,
+            rgba(var(--mob-progress-highlight-rgb), 0.15) 20%,
+            rgba(var(--mob-progress-highlight-rgb), 0.55) 50%,
+            rgba(var(--mob-progress-highlight-rgb), 0.15) 80%,
+            rgba(var(--mob-progress-highlight-rgb), 0) 100%
     );
     transform: translateX(-120%);
     animation: mob-progress-shimmer var(--mob-progress-shimmer-duration, 1s) ease-in-out infinite;
@@ -72,11 +73,11 @@ mob-progress {
 .mob-progress--line .mob-progress-bar__inner.is-striped {
     background-image: linear-gradient(
             45deg,
-            rgba(255, 255, 255, .25) 25%,
+            rgba(var(--mob-progress-highlight-rgb), .25) 25%,
             transparent 25%,
             transparent 50%,
-            rgba(255, 255, 255, .25) 50%,
-            rgba(255, 255, 255, .25) 75%,
+            rgba(var(--mob-progress-highlight-rgb), .25) 50%,
+            rgba(var(--mob-progress-highlight-rgb), .25) 75%,
             transparent 75%,
             transparent
     );
@@ -94,7 +95,7 @@ mob-progress {
     vertical-align: middle;
     color: var(--mob-basic-white-color);
     font-size: 12px;
-    margin: 0 5px;
+    margin: 0 var(--mob-space-4);
 }
 
 .mob-progress--text-inside .mob-progress-bar__outer {
@@ -112,7 +113,7 @@ mob-progress {
 .mob-progress--line .mob-progress__text {
     font-size: 14px;
     color: var(--mob-regular-text-color);
-    margin-left: 5px;
+    margin-left: var(--mob-space-4);
     min-width: 50px;
     line-height: 1;
     display: flex;

@@ -6,8 +6,8 @@ mob-skeleton-item {
     display: block;
     width: 100%;
     height: 16px;
-    border-radius: 2px;
-    background: var(--mob-light-fill-color, #f2f2f2);
+    border-radius: var(--mob-radius-small);
+    background: var(--mob-light-fill-color);
 }
 
 .mob-skeleton-item--circle {
@@ -21,7 +21,7 @@ mob-skeleton-item {
 }
 
 .mob-skeleton-item.is-animated {
-    background: linear-gradient(90deg, #f2f2f2 25%, #e6e6e6 37%, #f2f2f2 63%);
+    background: linear-gradient(90deg, var(--mob-base-fill-color) 25%, var(--mob-darker-fill-color) 37%, var(--mob-base-fill-color) 63%);
     background-size: 400% 100%;
     animation: mob-skeleton-item-shimmer 1.4s ease infinite;
 }

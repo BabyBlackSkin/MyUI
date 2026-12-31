@@ -18,7 +18,7 @@ mob-form-item.table .mob-form-item__content {
 .mob-form-item {
     width: 100%;
     display: flex;
-    margin: 0 32px 18px 0;
+    margin: 0 var(--mob-space-24) var(--mob-space-16) 0;
 }
 
 .mob-form-item__label {
@@ -34,7 +34,7 @@ mob-form-item.table .mob-form-item__content {
     height: 32px;
     line-height: 32px;
     margin: 0;
-    padding: 0 12px 0 0;
+    padding: 0 var(--mob-space-12) 0 0;
     /*width: 100%;*/
     /*height: 100%;*/
     /*display: flex;*/
@@ -48,13 +48,13 @@ mob-form-item.table .mob-form-item__content {
 .mob-form-item.mob-form-item--label-middle .mob-form-item__label  label{
     width: 100%;
     text-align-last: justify;
-    padding-right: 12px;
+    padding-right: var(--mob-space-12);
 }
 
 .mob-form-item.mob-form-item--label-right .mob-form-item__label label {
     /*justify-content: flex-end;*/
     margin-left: auto;
-    padding-right: 12px;
+    padding-right: var(--mob-space-12);
 }
 .mob-form-item.mob-form-item--label-top {
     display: block;

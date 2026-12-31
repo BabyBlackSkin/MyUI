@@ -14,7 +14,7 @@
     /*font-size: 90%;*/
 
     display: none;
-    overflow: hidden;
+    overflow: visible;
     padding: 5px;
     max-height: var(--mob-popper-max-height);
     opacity: 0;
@@ -39,16 +39,16 @@
     width: 100%;
     max-height: calc(var(--mob-popper-max-height) - 10px);
     box-sizing: border-box;
-    padding: 5px;
-    background: #fff;
-    border: 1px solid #e4e7ed;
-    box-shadow: 0 0 8px 0 rgba(0,0,0,.1);
+    padding: var(--mob-space-4);
+    background: var(--mob-overlay-background-color);
+    border: 1px solid var(--mob-light-border-color);
+    box-shadow: var(--mob-box-shadow-light);
     /*font-weight: bold;*/
-    border-radius: 4px;
+    border-radius: var(--mob-radius-panel);
     font-size: 90%;
 }
 .mob-popper-down .mob-popper-down__wrapper .mob-popper-down__inner{
-    max-height: calc(var(--mob-popper-max-height) - 20px);
+    max-height: calc(var(--mob-popper-max-height) - 12px - 2 * var(--mob-space-4));
     overflow: hidden;
 }
 
@@ -73,7 +73,7 @@
     width: 8px;
     /* 对应横向滚动条的宽度 */
     height: 8px;
-    background-color: #ffffff;
+    background-color: var(--mob-overlay-background-color);
 }
 /* 滚动条上的箭头按钮 */
 .mob-popper-down .mob-popper-down__wrapper .mob-popper-down__inner::-webkit-scrollbar-button {
@@ -82,40 +82,40 @@
 /* 滚动条上的滚动滑块 */
 .mob-popper-down .mob-popper-down__wrapper .mob-popper-down__inner::-webkit-scrollbar-thumb {
     width: 4px;
-    border-radius: 4px;
-    background-color: #e4e7ed;
+    border-radius: var(--mob-radius-small);
+    background-color: var(--mob-light-border-color);
     cursor: pointer;
 }
 
 .mob-popper-down .mob-popper-down__wrapper .mob-popper-down__inner::-webkit-scrollbar-thumb:hover{
-    background-color: #c5c7cb;
+    background-color: var(--mob-disabled-text-color);
 }
 
 .mob-popper-down .mob-popper-down__arrow {
     position: absolute;
-    background: #fff;
+    background: var(--mob-overlay-background-color);
     width: 8px;
     height: 8px;
     transform: rotate(45deg);
 }
 
 .mob-popper-down .mob-popper-down__arrow.top {
-    border-left: 1px solid #e4e7ed;
-    border-top: 1px solid #e4e7ed;
+    border-left: 1px solid var(--mob-light-border-color);
+    border-top: 1px solid var(--mob-light-border-color);
 }
 
 
 .mob-popper-down .mob-popper-down__arrow.right {
-    border-top: 1px solid #e4e7ed;
-    border-right: 1px solid #e4e7ed;
+    border-top: 1px solid var(--mob-light-border-color);
+    border-right: 1px solid var(--mob-light-border-color);
 }
 
 .mob-popper-down .mob-popper-down__arrow.bottom {
-    border-bottom: 1px solid #e4e7ed;
-    border-right: 1px solid #e4e7ed;
+    border-bottom: 1px solid var(--mob-light-border-color);
+    border-right: 1px solid var(--mob-light-border-color);
 }
 
 .mob-popper-down .mob-popper-down__arrow.left {
-    border-bottom: 1px solid #e4e7ed;
-    border-left: 1px solid #e4e7ed;
+    border-bottom: 1px solid var(--mob-light-border-color);
+    border-left: 1px solid var(--mob-light-border-color);
 }

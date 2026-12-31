@@ -10,7 +10,7 @@ mob-form-table-item {
     white-space: nowrap;
     overflow-wrap: break-word;
     line-height: 23px;
-    padding: 0 12px;
+    padding: 0 var(--mob-space-12);
 }
 
 .mob-form-table .mob-form-table-item.cell {
@@ -18,11 +18,11 @@ mob-form-table-item {
     align-items: center;
     height: 100%;
     transition: background-color .25s ease;
-    color: #606266;
+    color: var(--mob-regular-text-color);
     box-sizing: border-box;
-    border-bottom: 1px solid #EBEEF5;
+    border-bottom: 1px solid var(--mob-lighter-border-color);
     border-right: none;
-    padding: 8px 8px;
+    padding: var(--mob-space-8) var(--mob-space-8);
 }
 
 .mob-form-table .mob-form-table-item.cell mob-input {

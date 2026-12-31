@@ -70,7 +70,7 @@ mob-date-time-picker.is-range {
 
 .mob-date-time-picker__range-separator {
     flex: none;
-    padding: 0 6px;
+    padding: 0 var(--mob-space-6);
     color: var(--mob-regular-text-color);
     font-size: 13px;
 }
@@ -97,7 +97,7 @@ mob-date-time-picker.is-range {
 .mob-date-time-picker__shortcuts {
     display: flex;
     flex-direction: column;
-    padding: 12px 6px;
+    padding: var(--mob-space-12) var(--mob-space-6);
     margin-right: 0;
     border-right: 1px solid var(--mob-border-color);
     min-width: 80px;
@@ -106,18 +106,18 @@ mob-date-time-picker.is-range {
 
 .mob-date-time-picker__shortcut {
     text-align: center;
-    padding: 8px 12px;
+    padding: var(--mob-space-8) var(--mob-space-12);
     font-size: 14px;
     color: var(--mob-regular-text-color);
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-control);
     transition: all 0.2s;
     white-space: nowrap;
 }
 
 .mob-date-time-picker__shortcut:hover {
     color: var(--mob-primary-color);
-    background-color: var(--mob-fill-color-light, #f5f7fa);
+    background-color: var(--mob-fill-color-light);
 }
 
 .mob-date-time-picker__content {
@@ -132,14 +132,14 @@ mob-date-time-picker.is-range {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
+    gap: var(--mob-space-8);
+    padding: var(--mob-space-8) var(--mob-space-12);
     border-bottom: 1px solid var(--mob-border-color);
     box-sizing: border-box;
-    width: calc(var(--date-picker-pane-width) + 12px);
+    width: calc(var(--mob-date-picker-pane-width) + 12px);
 }
 .mob-date-time-picker__header.is-range{
-    width: calc(var(--date-picker-pane-width) * 2);
+    width: calc(var(--mob-date-picker-pane-width) * 2);
 }
 
 .mob-date-time-picker__header .mob-date-time-picker__date-input,
@@ -159,19 +159,19 @@ mob-date-time-picker.is-range {
 
 .mob-date-time-picker__header.is-range .mob-date-time-picker__header-sep {
     flex: none;
-    color: var(--mob-secondary-text-color, #909399);
+    color: var(--mob-secondary-text-color);
     font-size: 12px;
     line-height: 28px;
-    padding: 0 2px;
+    padding: 0 var(--mob-space-2);
 }
 
 .mob-date-time-picker__date-input,
 .mob-date-time-picker__time-input {
     height: 28px;
-    padding: 0 8px;
+    padding: 0 var(--mob-space-8);
     border: 1px solid var(--mob-border-color);
-    border-radius: 4px;
-    background: var(--mob-blank-light-fill-color, #fff);
+    border-radius: var(--mob-radius-control);
+    background: var(--mob-blank-light-fill-color);
     color: var(--mob-regular-text-color);
     font-size: 12px;
     line-height: 28px;
@@ -184,7 +184,7 @@ mob-date-time-picker.is-range {
 }
 
 .mob-date-time-picker__date-input::placeholder {
-    color: var(--mob-placeholder-text-color, #a8abb2);
+    color: var(--mob-placeholder-text-color);
 }
 
 .mob-date-time-picker__time-input {
@@ -192,7 +192,7 @@ mob-date-time-picker.is-range {
 }
 
 .mob-date-time-picker__time-input:hover {
-    border-color: var(--mob-primary-light-color2, #66b1ff);
+    border-color: var(--mob-primary-light-color2);
 }
 
 .mob-date-time-picker__time-input.is-active {
@@ -203,14 +203,14 @@ mob-date-time-picker.is-range {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    padding: 8px 12px 12px;
+    padding: var(--mob-space-8) var(--mob-space-12) var(--mob-space-12);
     box-sizing: border-box;
-    width: calc(var(--date-picker-pane-width) + 12px);
+    width: calc(var(--mob-date-picker-pane-width) + 12px);
 }
 
 .mob-date-time-picker__main.is-range {
     gap: 0;
-    width: calc(var(--date-picker-pane-width) * 2);
+    width: calc(var(--mob-date-picker-pane-width) * 2);
 }
 
 .mob-date-time-picker__date {
@@ -221,8 +221,8 @@ mob-date-time-picker.is-range {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 4px;
-    padding: 6px 12px;
+    gap: var(--mob-space-4);
+    padding: var(--mob-space-6) var(--mob-space-12);
     border-top: 1px solid var(--mob-border-color);
     width: 100%;
     box-sizing: border-box;
@@ -234,17 +234,17 @@ mob-date-time-picker.is-range {
     color: var(--mob-primary-color);
     font-size: 12px;
     line-height: 28px;
-    padding: 0 8px;
+    padding: 0 var(--mob-space-8);
     cursor: pointer;
 }
 
 .mob-date-time-picker__btn:hover:not(:disabled) {
-    color: var(--mob-primary-light-color2, #66b1ff);
+    color: var(--mob-primary-light-color2);
 }
 
 .mob-date-time-picker__btn:disabled,
 .mob-date-time-picker__btn.is-disabled {
-    color: var(--mob-disabled-text-color, #c0c4cc);
+    color: var(--mob-disabled-text-color);
     cursor: not-allowed;
 }
 
@@ -259,17 +259,17 @@ mob-date-time-picker.is-range {
     left: 0;
     z-index: 20;
     min-width: 240px;
-    background: var(--mob-overlay-background-color, #fff);
+    background: var(--mob-overlay-background-color);
     border: 1px solid var(--mob-border-color);
-    border-radius: 4px;
-    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    border-radius: var(--mob-radius-panel);
+    box-shadow: var(--mob-box-shadow-light);
     box-sizing: border-box;
     opacity: 0;
     transform: scaleY(0);
     transform-origin: center top;
     pointer-events: none;
-    transition: transform var(--mob-transition-duration, .2s) var(--mob-transition-animate, cubic-bezier(.645, .045, .355, 1)),
-                opacity var(--mob-transition-duration, .2s) var(--mob-transition-animate, cubic-bezier(.645, .045, .355, 1));
+    transition: transform var(--mob-transition-duration) var(--mob-transition-animate),
+                opacity var(--mob-transition-duration) var(--mob-transition-animate);
 }
 
 .mob-date-time-picker__time-panel.is-show {
@@ -292,8 +292,8 @@ mob-date-time-picker.is-range {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 4px 8px;
+    gap: var(--mob-space-8);
+    padding: var(--mob-space-4) var(--mob-space-8);
     border-top: 1px solid var(--mob-border-color);
     box-sizing: border-box;
 }
@@ -306,5 +306,5 @@ mob-date-time-picker.is-range {
 }
 
 .mob-date-time-picker__time-shortcuts .mob-date-time-picker__btn {
-    padding: 0 4px;
+    padding: 0 var(--mob-space-4);
 }

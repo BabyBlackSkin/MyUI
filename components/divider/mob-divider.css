@@ -3,7 +3,7 @@
     height: 1px;
     border-top: 1px solid var(--mob-border-color);
     position: relative;
-    margin: 24px 0;
+    margin: var(--mob-space-24) 0;
 }
 
 .mob-divider.is_vertical{

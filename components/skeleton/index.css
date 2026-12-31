@@ -1,6 +1,6 @@
 mob-skeleton {
     display: block;
-    color: var(--mob-normal-color, #606266);
+    color: var(--mob-normal-color);
 }
 
 .mob-skeleton {
@@ -10,15 +10,15 @@ mob-skeleton {
 .mob-skeleton__header {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: var(--mob-space-16);
+    margin-bottom: var(--mob-space-16);
 }
 
 .mob-skeleton__avatar,
 .mob-skeleton__title,
 .mob-skeleton__line {
     display: block;
-    background: var(--mob-light-fill-color, #f2f2f2);
+    background: var(--mob-light-fill-color);
 }
 
 .mob-skeleton__avatar {
@@ -30,25 +30,25 @@ mob-skeleton {
 
 .mob-skeleton__heading {
     flex: 1;
-    padding-top: 2px;
+    padding-top: var(--mob-space-2);
 }
 
 .mob-skeleton__title {
     width: 36%;
     height: 16px;
-    margin-bottom: 12px;
+    margin-bottom: var(--mob-space-12);
 }
 
 .mob-skeleton__body {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--mob-space-12);
 }
 
 .mob-skeleton__line {
     width: 100%;
     height: 16px;
-    border-radius: 2px;
+    border-radius: var(--mob-radius-small);
 }
 
 .mob-skeleton__line--short {
@@ -62,7 +62,7 @@ mob-skeleton {
 .mob-skeleton.is-animated .mob-skeleton__avatar,
 .mob-skeleton.is-animated .mob-skeleton__title,
 .mob-skeleton.is-animated .mob-skeleton__line {
-    background: linear-gradient(90deg, #f2f2f2 25%, #e6e6e6 37%, #f2f2f2 63%);
+    background: linear-gradient(90deg, var(--mob-base-fill-color) 25%, var(--mob-darker-fill-color) 37%, var(--mob-base-fill-color) 63%);
     background-size: 400% 100%;
     animation: mob-skeleton-shimmer 1.4s ease infinite;
 }

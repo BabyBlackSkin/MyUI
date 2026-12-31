@@ -28,7 +28,7 @@
     z-index: 1;
     align-items: center;
     justify-content: center;
-    color: #606266;
+    color: var(--mob-regular-text-color);
     transition: all var(--mob-transition-duration);
 
 }
@@ -59,7 +59,6 @@
     left: 0;
     opacity: 0;
     z-index: 0;
-    background-color: red;
     cursor: pointer;
 }
 
@@ -69,7 +68,7 @@
     border-top: 1px solid var(--mob-active-border-color);
     border-right: 1px solid var(--mob-active-border-color);
     border-bottom: 1px solid var(--mob-active-border-color);
-    color: white;
+    color: var(--mob-basic-white-color);
 
 }
 

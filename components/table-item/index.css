@@ -1,5 +1,5 @@
 .mob-table-item, .mob-table th, .mob-table td {
-    padding: 8px 0;
+    padding: var(--mob-space-8) 0;
     min-width: 0;
     box-sizing: border-box;
     text-overflow: ellipsis;
@@ -24,5 +24,5 @@
     /*white-space: nowrap;*/
     overflow-wrap: break-word;
     line-height: 23px;
-    padding: 0 12px;
+    padding: 0 var(--mob-space-12);
 }

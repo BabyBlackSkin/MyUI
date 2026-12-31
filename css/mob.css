@@ -77,9 +77,9 @@
     --mob-overlay-background-color:#FFFFFF;
 
 
-    --mob-input-color: #606266;
-    --mob-normal-color: #606266;
-    --mob-not-allow-text-color: #c0c4cc;
+    --mob-input-color: var(--mob-regular-text-color);
+    --mob-normal-color: var(--mob-regular-text-color);
+    --mob-not-allow-text-color: var(--mob-disabled-text-color);
 
     /* 字体 */
     --mob-text-family:'"Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif';
@@ -90,18 +90,39 @@
     /*背景颜色*/
     --mob-active-text-color-light: var(--mob-primary-light-color9);
 
-    --mob-text-color-placeholder: #a8abb2;
+    --mob-text-color-placeholder: var(--mob-placeholder-text-color);
     --mob-transition-duration: .2s;
-    --mob-text-backgroud-color-primary: #ffffff;
+    --mob-text-backgroud-color-primary: var(--mob-basic-white-color);
     --mob-active-fill-color: var(--mob-primary-color);
-    --mob-box-shadow-light: 0px 0px 12px rgba(0, 0, 0, .12);
-    --mob-border-color: #dcdfe6;
-    --mob-disabled-active-color: #dcdfe6;
+    /* Shared spacing and surfaces */
+    --mob-space-2: 2px;
+    --mob-space-4: 4px;
+    --mob-space-6: 6px;
+    --mob-space-8: 8px;
+    --mob-space-12: 12px;
+    --mob-space-16: 16px;
+    --mob-space-20: 20px;
+    --mob-space-24: 24px;
+    --mob-space-32: 32px;
+    --mob-space-40: 40px;
+    --mob-control-padding-x: calc(var(--mob-space-12) - 1px);
+    --mob-radius-small: 4px;
+    --mob-radius-control: 6px;
+    --mob-radius-panel: 8px;
+    --mob-radius-dialog: 12px;
+    --mob-radius-round: 999px;
+    --mob-box-shadow-focus: 0 0 0 2px var(--mob-primary-light-color8);
+    --mob-box-shadow-light: 0 2px 6px rgba(15, 23, 42, .06), 0 6px 18px rgba(15, 23, 42, .08);
+    --mob-box-shadow-dialog: 0 4px 12px rgba(15, 23, 42, .08), 0 16px 48px rgba(15, 23, 42, .16);
+    --mob-overlay-mask-color: rgba(15, 23, 42, .42);
+
+    --mob-border-color: var(--mob-base-border-color);
+    --mob-disabled-active-color: var(--mob-base-border-color);
     --mob-active-border-color: var(--mob-primary-color);
-    --mob-not-allow-background-color: #f5f7fa;
-    --mob-disabled-background-color: #f5f7fa;
-    --mob-check-box-checked-icon-color: #ffffff;
-    --mob-check-box-disabled-checked-icon-color: #a8abb2;
+    --mob-not-allow-background-color: var(--mob-light-fill-color);
+    --mob-disabled-background-color: var(--mob-light-fill-color);
+    --mob-check-box-checked-icon-color: var(--mob-basic-white-color);
+    --mob-check-box-disabled-checked-icon-color: var(--mob-placeholder-text-color);
     --mob-transition-animate: cubic-bezier(.645, .045, .355, 1);
     --mob-ui-title-color: transparent;
     --mob-ui-title-background: -webkit-linear-gradient(
@@ -128,7 +149,7 @@
     /*表头背景颜色*/
     --mob-table-header-bg-color:var(--mob-base-background-color);
     /*table 行颜色*/
-    /*--mob-table-tr-bg-color:var(--mob-base-background-color);*/
+    --mob-table-tr-bg-color: transparent;
     /*table 块颜色*/
     --mob-table-td-bg-color:var(--mob-base-background-color);
     /*边框颜色*/
@@ -144,6 +165,7 @@
 
     /* date-picker */
     --date-picker-pane-width: 320px;
+    --mob-date-picker-pane-width: var(--date-picker-pane-width);
     --mob-date-picker-pane-cell: 42px;
     --mob-date-picker-pane-week-num: 36px;
 
@@ -294,7 +316,7 @@ mob-table-item {
     width: 8px;
     /* 对应横向滚动条的宽度 */
     height: 8px;
-    background-color: #ffffff;
+    background-color: var(--mob-base-background-color);
 }
 
 /* 滚动条上的箭头按钮 */
@@ -305,13 +327,13 @@ mob-table-item {
 /* 滚动条上的滚动滑块 */
 .mob-scrollbar::-webkit-scrollbar-thumb {
     width: 4px;
-    border-radius: 4px;
-    background-color: #e4e7ed;
+    border-radius: var(--mob-radius-small);
+    background-color: var(--mob-light-border-color);
     cursor: pointer;
 }
 
 .mob-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: #c5c7cb;
+    background-color: var(--mob-disabled-text-color);
 }
 
 /* 动画效果 */

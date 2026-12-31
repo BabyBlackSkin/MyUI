@@ -85,7 +85,7 @@
     width: 25px;
     min-width: 25px;
     max-width: 25px;
-    padding: 8px 0;
+    padding: var(--mob-space-8) 0;
     text-align: center;
     box-sizing: border-box;
     overflow: hidden;
@@ -129,7 +129,7 @@
     justify-content: center;
     width: 16px;
     height: 16px;
-    margin-right: 4px;
+    margin-right: var(--mob-space-4);
     cursor: pointer;
     flex-shrink: 0;
     transition: transform .3s var(--mob-transition-animate, ease);
@@ -195,5 +195,5 @@
 }
 
 .mob-table__expand-inner {
-    padding: 12px;
+    padding: var(--mob-space-12);
 }

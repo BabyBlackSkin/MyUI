@@ -1,5 +1,5 @@
 mob-message-box {
-    --mob-message-box-padding: 12px;
+    --mob-message-box-padding: var(--mob-space-12);
     --mob-message-box-width: 400px;
     --mob-message-box-error-font-size: 12px;
     --mob-message-box-error-font-line-height: 24px;
@@ -24,7 +24,7 @@ mob-message-box {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--mob-overlay-mask-color);
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -35,9 +35,9 @@ mob-message-box {
     z-index: 1; /* 在父容器 stacking context 内高于遮罩层 */
     margin-top: -20px;
     opacity: 0;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 12px 32px 4px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.08);
+    background-color: var(--mob-overlay-background-color);
+    border-radius: var(--mob-radius-dialog);
+    box-shadow: var(--mob-box-shadow-dialog);
     min-width: 620px;
     max-width: 90%;
     max-height: 90%;
@@ -98,7 +98,7 @@ mob-message-box {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: var(--mob-radius-small);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -134,12 +134,12 @@ mob-message-box {
 .mob-message-box__trace {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 12px;
-    margin-top: 14px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    background: var(--mob-light-fill-color, #f5f7fa);
-    color: var(--mob-regular-text-color, #475569);
+    gap: var(--mob-space-4) var(--mob-space-12);
+    margin-top: var(--mob-space-12);
+    padding: var(--mob-space-8) var(--mob-space-12);
+    border-radius: var(--mob-radius-small);
+    background: var(--mob-light-fill-color);
+    color: var(--mob-regular-text-color);
     font-size: 13px;
 }
 
@@ -155,7 +155,7 @@ mob-message-box {
 .mob-message-box__btns {
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    gap: var(--mob-space-12);
     padding-top: var(--mob-message-box-padding);
     /*border-top: 1px solid var(--mob-base-border-color);*/
 }
@@ -163,7 +163,7 @@ mob-message-box {
 .mob-message-box__btns .mob-button {
     min-width: 80px;
     height: 32px;
-    padding: 0 16px;
+    padding: 0 var(--mob-space-16);
     font-size: 14px;
 }
 
@@ -171,8 +171,8 @@ mob-message-box {
     --mob-message-box-title-line-height: 22px;
     justify-content: flex-start;
     align-items: flex-start;
-    gap: 8px;
-    padding-bottom: 8px;
+    gap: var(--mob-space-8);
+    padding-bottom: var(--mob-space-8);
 }
 
 .mob-message-box__header--icon .mob-message-box__title {
@@ -218,8 +218,8 @@ mob-message-box {
 .mob-message-box__header--stacked {
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding-inline: 28px;
+    gap: var(--mob-space-12);
+    padding-inline: var(--mob-space-24);
 }
 
 .mob-message-box__header--stacked .mob-message-box__status-icon {
@@ -247,7 +247,7 @@ mob-message-box {
 /* 带 iconType 时按鈕区域居中 */
 .mob-message-box__btns--center {
     justify-content: center;
-    padding-top: 20px;
+    padding-top: var(--mob-space-20);
 }
 
 mob-message-box .mob-message-box__message__form{
