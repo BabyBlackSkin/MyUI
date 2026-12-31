@@ -564,7 +564,9 @@ function dateTimePickerController($scope, $element, $compile, $document, $timeou
     };
 
     $ctrl.onMainInnerClick = function ($event) {
-        if (!$ctrl.timePanelOpen || !$event) {
+        // AngularJS may remove the clicked cell before the document click handler runs.
+        $event.stopPropagation();
+        if (!$ctrl.timePanelOpen) {
             return;
         }
         const panel = popperDom && popperDom.querySelector('.mob-date-time-picker__time-panel');
@@ -737,9 +739,13 @@ function dateTimePickerController($scope, $element, $compile, $document, $timeou
         if (isDateTimeDisabled(text)) {
             return;
         }
-        writeModel(text, true);
-        hidePopper();
+        applyShortcut(text);
     };
+
+    function applyShortcut(value) {
+        writeModel(value, true);
+        resetProvisional();
+    }
 
     $ctrl.confirm = function ($event) {
         if ($event) {
@@ -789,8 +795,7 @@ function dateTimePickerController($scope, $element, $compile, $document, $timeou
             if (isDateTimeDisabled(pair[0]) || isDateTimeDisabled(pair[1])) {
                 return;
             }
-            writeModel(pair, true);
-            hidePopper();
+            applyShortcut(pair);
             return;
         }
         const parsed = dtpParseUtcDateStrict(value, $ctrl.valueFormat);
@@ -801,8 +806,7 @@ function dateTimePickerController($scope, $element, $compile, $document, $timeou
         if (isDateTimeDisabled(text)) {
             return;
         }
-        writeModel(text, true);
-        hidePopper();
+        applyShortcut(text);
     };
 
     $ctrl.onInputFocus = function () {
@@ -1140,7 +1144,6 @@ function dateTimePickerController($scope, $element, $compile, $document, $timeou
         $ctrl.dateFormat = dtpDeriveDateFormat($ctrl.format);
         closeTimePanel(false);
         if ($ctrl.isRange()) {
-            initRangeDefaults();
             const model = $ctrl.innerValue;
             if (angular.isArray(model) && model[0]) {
                 const start = dtpParseUtcDate(model[0], $ctrl.valueFormat);
@@ -1172,6 +1175,7 @@ function dateTimePickerController($scope, $element, $compile, $document, $timeou
                 $ctrl.provisionalEndTime = dtpZeroTime($ctrl.valueFormat);
                 rangeAwaitingEnd = !!$ctrl.provRangeStart;
             }
+            initRangeDefaults();
             syncRangeHighlight();
             return;
         }

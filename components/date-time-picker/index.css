@@ -97,7 +97,7 @@ mob-date-time-picker.is-range {
 .mob-date-time-picker__shortcuts {
     display: flex;
     flex-direction: column;
-    padding: 12px 0 12px 12px;
+    padding: 12px 6px;
     margin-right: 0;
     border-right: 1px solid var(--mob-border-color);
     min-width: 80px;
@@ -105,6 +105,7 @@ mob-date-time-picker.is-range {
 }
 
 .mob-date-time-picker__shortcut {
+    text-align: center;
     padding: 8px 12px;
     font-size: 14px;
     color: var(--mob-regular-text-color);
