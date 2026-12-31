@@ -1,0 +1,160 @@
+<section class="mob-doc content">
+    <h2>Transfer 穿梭框</h2>
+    <p>用两栏把列表项从一侧移到另一侧，适合从全集里挑选已选项。绑定值为右侧的 key 数组。</p>
+
+    <div class="mob-doc content">
+        <h3>基础用法</h3>
+        <p>通过 <code>data</code> 传入数据源，<code>ng-model</code> 为右侧已选 key。<code>disabled</code> 的项不可勾选、不可穿梭。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <mob-transfer ng-model="basicValue" data="basicData"></mob-transfer>
+                    <p>当前值：{{basicValue}}</p>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism>
+                    <code class="source-code language-markup language-js language-html language-css"
+                    ><!--
+                    <mob-transfer ng-model="basicValue" data="basicData"></mob-transfer>
+                    --></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="mob-doc content">
+        <h3>可搜索</h3>
+        <p>设置 <code>filterable</code> 后，两侧列表可独立过滤。默认按 label 包含匹配，也可用 <code>filter-method</code> 自定义。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <p>默认过滤</p>
+                    <mob-transfer ng-model="filterValue" data="filterData" filterable></mob-transfer>
+                    <p style="margin-top: 20px;">自定义 filter-method（按州缩写搜索）</p>
+                    <mob-transfer ng-model="customFilterValue"
+                                  data="customFilterData"
+                                  filterable
+                                  filter-placeholder="'State Abbreviations'"
+                                  filter-method="filterMethod"></mob-transfer>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism>
+                    <code class="source-code language-markup language-js language-html language-css"
+                    ><!--
+                    <mob-transfer ng-model="filterValue" data="filterData" filterable></mob-transfer>
+                    <mob-transfer ng-model="customFilterValue"
+                                  data="customFilterData"
+                                  filterable
+                                  filter-placeholder="'State Abbreviations'"
+                                  filter-method="filterMethod"></mob-transfer>
+                    --></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="mob-doc content">
+        <h3>可自定义</h3>
+        <p>可用 <code>titles</code>、<code>button-texts</code>、<code>format</code> 自定义标题、按钮文案和勾选计数。
+            <code>left-default-checked</code> / <code>right-default-checked</code> 只在第一次生效。
+            穿梭时触发 <code>change(opt)</code>，<code>opt</code> 含 <code>value</code>、<code>direction</code>、<code>movedKeys</code>。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <mob-transfer ng-model="customValue"
+                                  data="customData"
+                                  titles="customTitles"
+                                  button-texts="customButtonTexts"
+                                  format="customFormat"
+                                  left-default-checked="leftDefaultChecked"
+                                  right-default-checked="rightDefaultChecked"
+                                  change="onCustomChange(opt)"></mob-transfer>
+                    <p>当前值：{{customValue}}</p>
+                    <p ng-repeat="log in changeLogs">direction={{log.direction}} movedKeys=[{{log.movedKeys}}] value=[{{log.value}}]</p>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism>
+                    <code class="source-code language-markup language-js language-html language-css"
+                    ><!--
+                    <mob-transfer ng-model="customValue"
+                                  data="customData"
+                                  titles="customTitles"
+                                  button-texts="customButtonTexts"
+                                  format="customFormat"
+                                  left-default-checked="leftDefaultChecked"
+                                  right-default-checked="rightDefaultChecked"
+                                  change="onCustomChange(opt)"></mob-transfer>
+                    --></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="mob-doc content">
+        <h3>数据项属性别名</h3>
+        <p>数据源字段不是 <code>key</code> / <code>label</code> / <code>disabled</code> 时，用 <code>props</code> 指定别名。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <mob-transfer ng-model="aliasValue" data="aliasData" props="aliasProps"></mob-transfer>
+                    <p>当前值：{{aliasValue}}</p>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism>
+                    <code class="source-code language-markup language-js language-html language-css"
+                    ><!--
+                    <mob-transfer ng-model="aliasValue" data="aliasData" props="aliasProps"></mob-transfer>
+                    --></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="mob-doc content">
+        <h3>目标列表排序</h3>
+        <p><code>target-order</code> 为 <code>original</code>（默认，跟数据源一致）、<code>push</code>（新项追加到底部）或 <code>unshift</code>（新项插到顶部）。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <mob-transfer ng-model="orderValue" data="orderData" target-order="targetOrder"></mob-transfer>
+                    <p>当前值：{{orderValue}}</p>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism>
+                    <code class="source-code language-markup language-js language-html language-css"
+                    ><!--
+                    <mob-transfer ng-model="orderValue" data="orderData" target-order="'push'"></mob-transfer>
+                    --></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="mob-doc content">
+        <h3>禁用</h3>
+        <p>设置 <code>ng-disabled</code> 后，两侧勾选、搜索和穿梭按钮均不可用。</p>
+        <div class="mob-demo-block">
+            <div class="mob-demo-example">
+                <div class="mob-demo-example-child">
+                    <mob-transfer ng-model="disabledValue" data="disabledData" ng-disabled="transferDisabled"></mob-transfer>
+                    <p style="margin-top: 12px;">
+                        <mob-button ng-click="transferDisabled = !transferDisabled">切换禁用</mob-button>
+                    </p>
+                </div>
+            </div>
+            <div class="meta">
+                <pre prism>
+                    <code class="source-code language-markup language-js language-html language-css"
+                    ><!--
+                    <mob-transfer ng-model="disabledValue" data="disabledData" ng-disabled="true"></mob-transfer>
+                    --></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+</section>

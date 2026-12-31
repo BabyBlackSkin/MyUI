@@ -1,0 +1,47 @@
+<div class="mob-transfer-panel">
+    <div class="mob-transfer-panel__header">
+        <mob-check-box
+                label="$ctrl.title"
+                ng-model="$ctrl.allChecked"
+                indeterminate="$ctrl.indeterminate"
+                ng-disabled="$ctrl.isHeaderDisabled()"
+                ng-click="$ctrl.onHeaderClick()">
+        </mob-check-box>
+        <span class="mob-transfer-panel__summary" ng-bind="$ctrl.getCheckedSummary()"></span>
+    </div>
+    <div class="mob-transfer-panel__body" ng-class="{'is-filterable': $ctrl.filterable}">
+        <div class="mob-transfer-panel__filter" ng-if="$ctrl.filterable">
+            <div class="mob-input" ng-class="{'is_disabled': $ctrl.ngDisabled}">
+                <div class="mob-input__wrapper">
+                    <span class="mob-input__prefix">
+                        <span class="mob-input__prefix-inner">
+                            <mob-icon-search></mob-icon-search>
+                        </span>
+                    </span>
+                    <input class="mob-input__inner custom"
+                           ng-model="$ctrl.query"
+                           ng-attr-placeholder="{{$ctrl.filterPlaceholder}}"
+                           ng-disabled="$ctrl.ngDisabled">
+                    <span class="mob-input__suffix" ng-if="$ctrl.query">
+                        <mob-icon-circle-close class="mob-input_clear" ng-click="$ctrl.clearQuery($event)"></mob-icon-circle-close>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="mob-transfer-panel__list" ng-class="{'is-empty': $ctrl.isListEmpty()}">
+            <div class="mob-transfer-panel__item"
+                 ng-repeat="item in $ctrl.getFilteredData() track by item[$ctrl.keyProp]"
+                 ng-class="{'is-disabled': $ctrl.isItemDisabled(item)}"
+                 ng-click="$ctrl.onItemClick(item)">
+                <mob-check-box
+                        label="$ctrl.getLabel(item)"
+                        ng-model="$ctrl.checkModels[item[$ctrl.keyProp]]"
+                        ng-disabled="$ctrl.isItemDisabled(item)">
+                </mob-check-box>
+            </div>
+            <div class="mob-transfer-panel__empty" ng-if="$ctrl.isListEmpty()">
+                <mob-empty description="$ctrl.getEmptyDescription()" image-size="'60px'"></mob-empty>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="mob-transfer" ng-class="{'is-disabled': $ctrl.ngDisabled}">
+    <mob-transfer-panel
+            data="$ctrl.sourceData"
+            title="$ctrl.leftTitle"
+            filterable="$ctrl.filterable"
+            filter-placeholder="$ctrl.resolvedFilterPlaceholder"
+            filter-method="$ctrl.filterMethod"
+            format="$ctrl.format"
+            props="$ctrl.props"
+            default-checked="$ctrl.leftDefaultChecked"
+            ng-disabled="$ctrl.ngDisabled"
+            checked-change="$ctrl.onLeftCheckedChange(opt)">
+    </mob-transfer-panel>
+
+    <div class="mob-transfer__buttons">
+        <mob-button
+                type="'primary'"
+                class="mob-transfer__button"
+                ng-class="{'is-with-texts': $ctrl.hasButtonTexts}"
+                ng-disabled="!$ctrl.canMove('right')"
+                icon="'mob-icon-arrow-right'"
+                ng-click="$ctrl.moveTo('right')">
+            <span ng-if="$ctrl.hasButtonTexts" ng-bind="$ctrl.rightButtonText"></span>
+        </mob-button>
+        <mob-button
+                type="'primary'"
+                class="mob-transfer__button"
+                ng-class="{'is-with-texts': $ctrl.hasButtonTexts}"
+                ng-disabled="!$ctrl.canMove('left')"
+                icon="'mob-icon-arrow-left'"
+                ng-click="$ctrl.moveTo('left')">
+            <span ng-if="$ctrl.hasButtonTexts" ng-bind="$ctrl.leftButtonText"></span>
+        </mob-button>
+    </div>
+
+    <mob-transfer-panel
+            data="$ctrl.targetData"
+            title="$ctrl.rightTitle"
+            filterable="$ctrl.filterable"
+            filter-placeholder="$ctrl.resolvedFilterPlaceholder"
+            filter-method="$ctrl.filterMethod"
+            format="$ctrl.format"
+            props="$ctrl.props"
+            default-checked="$ctrl.rightDefaultChecked"
+            ng-disabled="$ctrl.ngDisabled"
+            checked-change="$ctrl.onRightCheckedChange(opt)">
+    </mob-transfer-panel>
+</div>
